@@ -1,0 +1,32 @@
+# backend/ and frontend/ have their own .gitignore files (vendor, node_modules, builds, caches...).
+# This file covers the project root and adds a safety net for secrets.
+
+# Private: interview preparation notes
+/MoroccoTechJobs_Interview/
+
+# Browser test recordings (logs contain local paths)
+.playwright-mcp/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Local databases and logs
+*.sqlite
+*.sqlite-journal
+*.log
+
+# Dependencies and build output
+node_modules/
+vendor/
+dist/
+.angular/
+
+# Editors, Office and operating systems
+.idea/
+~$*
+.DS_Store
+Thumbs.db
+desktop.ini

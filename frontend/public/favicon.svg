@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Eight-pointed star (khatam): two overlapping squares, the app's mark. -->
+  <g fill="#3346D3">
+    <rect x="7" y="7" width="18" height="18" rx="2"/>
+    <rect x="7" y="7" width="18" height="18" rx="2" transform="rotate(45 16 16)"/>
+  </g>
+  <circle cx="16" cy="16" r="4.5" fill="#E9A23B"/>
+</svg>

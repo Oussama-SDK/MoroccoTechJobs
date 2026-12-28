@@ -1,0 +1,2604 @@
+{
+ "_comment": "Fictional demo jobs exported from frontend/src/app/core/mock/mock-db.ts. Companies are invented; URLs point to example.com.",
+ "sources": [
+  {
+   "id": 1,
+   "name": "ReKrute",
+   "base_url": "https://www.rekrute.com",
+   "connector_type": "HTML",
+   "is_enabled": true,
+   "collection_interval": 360,
+   "is_custom": false,
+   "configuration": {},
+   "last_collected_hours_ago": 2
+  },
+  {
+   "id": 2,
+   "name": "Emploi.ma",
+   "base_url": "https://www.emploi.ma",
+   "connector_type": "HTML",
+   "is_enabled": true,
+   "collection_interval": 360,
+   "is_custom": false,
+   "configuration": {},
+   "last_collected_hours_ago": 3
+  },
+  {
+   "id": 3,
+   "name": "Indeed Morocco",
+   "base_url": "https://ma.indeed.com",
+   "connector_type": "API",
+   "is_enabled": false,
+   "collection_interval": 240,
+   "is_custom": false,
+   "configuration": {},
+   "last_collected_hours_ago": null
+  },
+  {
+   "id": 4,
+   "name": "LinkedIn",
+   "base_url": "https://www.linkedin.com/jobs",
+   "connector_type": "EXTERNAL",
+   "is_enabled": true,
+   "collection_interval": 1440,
+   "is_custom": false,
+   "configuration": {
+    "method": "search_link",
+    "search_url_template": "https://www.linkedin.com/jobs/search/?keywords={keyword}&location={city}%2C%20Morocco"
+   },
+   "last_collected_hours_ago": 24
+  },
+  {
+   "id": 5,
+   "name": "ANAPEC",
+   "base_url": "https://www.anapec.org",
+   "connector_type": "HTML",
+   "is_enabled": true,
+   "collection_interval": 720,
+   "is_custom": false,
+   "configuration": {},
+   "last_collected_hours_ago": 9
+  },
+  {
+   "id": 6,
+   "name": "Career pages",
+   "base_url": "https://example.com/careers",
+   "connector_type": "HTML",
+   "is_enabled": true,
+   "collection_interval": 720,
+   "is_custom": false,
+   "configuration": {},
+   "last_collected_hours_ago": 5
+  },
+  {
+   "id": 7,
+   "name": "Bayt.com",
+   "base_url": "https://www.bayt.com/en/morocco/jobs/",
+   "connector_type": "HTML",
+   "is_enabled": true,
+   "collection_interval": 360,
+   "is_custom": false,
+   "configuration": {
+    "start_url": "https://www.bayt.com/en/morocco/jobs/"
+   },
+   "last_collected_hours_ago": 4
+  },
+  {
+   "id": 9,
+   "name": "Emploi-public.ma",
+   "base_url": "https://www.emploi-public.ma",
+   "connector_type": "HTML",
+   "is_enabled": true,
+   "collection_interval": 720,
+   "is_custom": false,
+   "configuration": {
+    "start_url": "https://www.emploi-public.ma"
+   },
+   "last_collected_hours_ago": 6
+  },
+  {
+   "id": 10,
+   "name": "Alwadifa-maroc.com",
+   "base_url": "https://www.alwadifa-maroc.com",
+   "connector_type": "HTML",
+   "is_enabled": true,
+   "collection_interval": 720,
+   "is_custom": false,
+   "configuration": {
+    "start_url": "https://www.alwadifa-maroc.com"
+   },
+   "last_collected_hours_ago": 8
+  },
+  {
+   "id": 8,
+   "name": "MarocAnnonces",
+   "base_url": "https://www.marocannonces.com",
+   "connector_type": "HTML",
+   "is_enabled": true,
+   "collection_interval": 720,
+   "is_custom": false,
+   "configuration": {
+    "start_url": "https://www.marocannonces.com"
+   },
+   "last_collected_hours_ago": 7
+  }
+ ],
+ "saved_job_ids": [
+  3,
+  8,
+  15,
+  21,
+  30
+ ],
+ "jobs": [
+  {
+   "id": 1,
+   "title": "Développeur .NET C#",
+   "company": "Anfa Fintech",
+   "description": "Anfa Fintech recrute un(e) Développeur .NET C# pour renforcer son équipe à Marrakech.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en C# et .NET.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 3 à 5 ans.\n- Maîtrise de : C#, .NET, SQL Server, Azure, REST APIs.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Marrakech (télétravail)",
+   "city": "Marrakech",
+   "country": "Morocco",
+   "category": "Backend",
+   "experience_level": "mid",
+   "contract_type": "CDD",
+   "work_mode": "remote",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 1025,
+   "status": "unverified",
+   "skills": [
+    "C#",
+    ".NET",
+    "SQL Server",
+    "Azure",
+    "REST APIs"
+   ],
+   "sources": [
+    {
+     "source_id": 10,
+     "original_url": "https://example.com/jobs/1-10",
+     "first_seen_hours_ago": 1008,
+     "last_seen_hours_ago": 2
+    },
+    {
+     "source_id": 7,
+     "original_url": "https://example.com/jobs/1-7",
+     "first_seen_hours_ago": 996,
+     "last_seen_hours_ago": 6
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "title": "Développeur Front-end React",
+   "company": "Majorelle Studio",
+   "description": "Majorelle Studio recrute un(e) Développeur Front-end React pour renforcer son équipe à Tanger.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en React et TypeScript.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 3 à 5 ans.\n- Maîtrise de : React, TypeScript, CSS, Git, Jest.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Tanger, Maroc",
+   "city": "Tanger",
+   "country": "Morocco",
+   "category": "Frontend",
+   "experience_level": "mid",
+   "contract_type": "CDI",
+   "work_mode": "hybrid",
+   "salary_min": 14000,
+   "salary_max": 19600,
+   "salary_currency": "MAD",
+   "published_hours_ago": 33,
+   "status": "active",
+   "skills": [
+    "React",
+    "TypeScript",
+    "CSS",
+    "Git",
+    "Jest"
+   ],
+   "sources": [
+    {
+     "source_id": 6,
+     "original_url": "https://example.com/jobs/2-6",
+     "first_seen_hours_ago": 24,
+     "last_seen_hours_ago": 9
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "title": "Administrateur Systèmes Linux Junior",
+   "company": "Oasis Health Software",
+   "description": "Oasis Health Software recrute un(e) Administrateur Systèmes Linux pour renforcer son équipe à Oujda.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Linux et Bash.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 0 à 2 ans.\n- Maîtrise de : Linux, Bash, Ansible, Networking.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Oujda, Maroc",
+   "city": "Oujda",
+   "country": "Morocco",
+   "category": "Infrastructure",
+   "experience_level": "junior",
+   "contract_type": "CDI",
+   "work_mode": "on_site",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 540,
+   "status": "active",
+   "skills": [
+    "Linux",
+    "Bash",
+    "Ansible",
+    "Networking"
+   ],
+   "sources": [
+    {
+     "source_id": 1,
+     "original_url": "https://example.com/jobs/3-1",
+     "first_seen_hours_ago": 528,
+     "last_seen_hours_ago": 9
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "title": "Stage PFE — Développement Web",
+   "company": "Kasbah Games",
+   "description": "Kasbah Games recrute un(e) Stage PFE — Développement Web pour renforcer son équipe à Oujda.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en PHP et JavaScript.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : aucune.\n- Maîtrise de : PHP, JavaScript, MySQL, Git.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Oujda, Maroc",
+   "city": "Oujda",
+   "country": "Morocco",
+   "category": "Full stack",
+   "experience_level": "internship",
+   "contract_type": "internship",
+   "work_mode": "unknown",
+   "salary_min": 3000,
+   "salary_max": 4200,
+   "salary_currency": "MAD",
+   "published_hours_ago": 181,
+   "status": "active",
+   "skills": [
+    "PHP",
+    "JavaScript",
+    "MySQL",
+    "Git"
+   ],
+   "sources": [
+    {
+     "source_id": 10,
+     "original_url": "https://example.com/jobs/4-10",
+     "first_seen_hours_ago": 168,
+     "last_seen_hours_ago": 7
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "title": "Data Engineer",
+   "company": "Tafilalt Telecom Services",
+   "description": "Tafilalt Telecom Services recrute un(e) Data Engineer pour renforcer son équipe à Casablanca.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Python et SQL.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 3 à 5 ans.\n- Maîtrise de : Python, SQL, Spark, Airflow, PostgreSQL.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Casablanca, Maroc",
+   "city": "Casablanca",
+   "country": "Morocco",
+   "category": "Data",
+   "experience_level": "mid",
+   "contract_type": "CDI",
+   "work_mode": "on_site",
+   "salary_min": 14000,
+   "salary_max": 19600,
+   "salary_currency": "MAD",
+   "published_hours_ago": 451,
+   "status": "active",
+   "skills": [
+    "Python",
+    "SQL",
+    "Spark",
+    "Airflow",
+    "PostgreSQL"
+   ],
+   "sources": [
+    {
+     "source_id": 9,
+     "original_url": "https://example.com/jobs/5-9",
+     "first_seen_hours_ago": 432,
+     "last_seen_hours_ago": 6
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "title": "Data Engineer",
+   "company": "Oasis Health Software",
+   "description": "Oasis Health Software recrute un(e) Data Engineer pour renforcer son équipe à Rabat.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Python et SQL.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 3 à 5 ans.\n- Maîtrise de : Python, SQL, Spark, Airflow, PostgreSQL.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Rabat, Maroc",
+   "city": "Rabat",
+   "country": "Morocco",
+   "category": "Data",
+   "experience_level": "mid",
+   "contract_type": "freelance",
+   "work_mode": "hybrid",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 637,
+   "status": "active",
+   "skills": [
+    "Python",
+    "SQL",
+    "Spark",
+    "Airflow",
+    "PostgreSQL"
+   ],
+   "sources": [
+    {
+     "source_id": 1,
+     "original_url": "https://example.com/jobs/6-1",
+     "first_seen_hours_ago": 624,
+     "last_seen_hours_ago": 10
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "title": "Ingénieur DevOps Junior",
+   "company": "Majorelle Studio",
+   "description": "Majorelle Studio recrute un(e) Ingénieur DevOps pour renforcer son équipe à Casablanca.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Docker et Kubernetes.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 0 à 2 ans.\n- Maîtrise de : Docker, Kubernetes, CI/CD, Linux, Terraform.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Casablanca, Maroc",
+   "city": "Casablanca",
+   "country": "Morocco",
+   "category": "DevOps & Cloud",
+   "experience_level": "junior",
+   "contract_type": "CDI",
+   "work_mode": "on_site",
+   "salary_min": 8000,
+   "salary_max": 11200,
+   "salary_currency": "MAD",
+   "published_hours_ago": 205,
+   "status": "active",
+   "skills": [
+    "Docker",
+    "Kubernetes",
+    "CI/CD",
+    "Linux",
+    "Terraform"
+   ],
+   "sources": [
+    {
+     "source_id": 5,
+     "original_url": "https://example.com/jobs/7-5",
+     "first_seen_hours_ago": 192,
+     "last_seen_hours_ago": 9
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "title": "Data Engineer Senior",
+   "company": "Rif Analytics",
+   "description": "Rif Analytics recrute un(e) Data Engineer pour renforcer son équipe à Rabat.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Python et SQL.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 5 ans et plus.\n- Maîtrise de : Python, SQL, Spark, Airflow, PostgreSQL.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Rabat, Maroc",
+   "city": "Rabat",
+   "country": "Morocco",
+   "category": "Data",
+   "experience_level": "senior",
+   "contract_type": "CDI",
+   "work_mode": "hybrid",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 411,
+   "status": "active",
+   "skills": [
+    "Python",
+    "SQL",
+    "Spark",
+    "Airflow",
+    "PostgreSQL"
+   ],
+   "sources": [
+    {
+     "source_id": 7,
+     "original_url": "https://example.com/jobs/8-7",
+     "first_seen_hours_ago": 408,
+     "last_seen_hours_ago": 7
+    },
+    {
+     "source_id": 5,
+     "original_url": "https://example.com/jobs/8-5",
+     "first_seen_hours_ago": 396,
+     "last_seen_hours_ago": 9
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "title": "Cloud Engineer AWS Junior",
+   "company": "Anfa Fintech",
+   "description": "Anfa Fintech recrute un(e) Cloud Engineer AWS pour renforcer son équipe à Rabat.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en AWS et Terraform.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 0 à 2 ans.\n- Maîtrise de : AWS, Terraform, Linux, Python, Docker.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Rabat, Maroc",
+   "city": "Rabat",
+   "country": "Morocco",
+   "category": "DevOps & Cloud",
+   "experience_level": "junior",
+   "contract_type": "CDD",
+   "work_mode": "unknown",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 378,
+   "status": "active",
+   "skills": [
+    "AWS",
+    "Terraform",
+    "Linux",
+    "Python",
+    "Docker"
+   ],
+   "sources": [
+    {
+     "source_id": 7,
+     "original_url": "https://example.com/jobs/9-7",
+     "first_seen_hours_ago": 360,
+     "last_seen_hours_ago": 2
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "title": "Stage PFE — Développement Web",
+   "company": "Corniche Consulting",
+   "description": "Corniche Consulting recrute un(e) Stage PFE — Développement Web pour renforcer son équipe à Marrakech.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en PHP et JavaScript.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : aucune.\n- Maîtrise de : PHP, JavaScript, MySQL, Git.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Marrakech, Maroc",
+   "city": "Marrakech",
+   "country": "Morocco",
+   "category": "Full stack",
+   "experience_level": "internship",
+   "contract_type": "internship",
+   "work_mode": "unknown",
+   "salary_min": 3000,
+   "salary_max": 4200,
+   "salary_currency": "MAD",
+   "published_hours_ago": 55,
+   "status": "active",
+   "skills": [
+    "PHP",
+    "JavaScript",
+    "MySQL",
+    "Git"
+   ],
+   "sources": [
+    {
+     "source_id": 9,
+     "original_url": "https://example.com/jobs/10-9",
+     "first_seen_hours_ago": 48,
+     "last_seen_hours_ago": 10
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "title": "Cloud Engineer AWS",
+   "company": "Spartel Logistics Tech",
+   "description": "Spartel Logistics Tech recrute un(e) Cloud Engineer AWS pour renforcer son équipe à Rabat.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en AWS et Terraform.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 3 à 5 ans.\n- Maîtrise de : AWS, Terraform, Linux, Python, Docker.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Rabat, Maroc",
+   "city": "Rabat",
+   "country": "Morocco",
+   "category": "DevOps & Cloud",
+   "experience_level": "mid",
+   "contract_type": "freelance",
+   "work_mode": "on_site",
+   "salary_min": 14000,
+   "salary_max": 19600,
+   "salary_currency": "MAD",
+   "published_hours_ago": 81,
+   "status": "active",
+   "skills": [
+    "AWS",
+    "Terraform",
+    "Linux",
+    "Python",
+    "Docker"
+   ],
+   "sources": [
+    {
+     "source_id": 2,
+     "original_url": "https://example.com/jobs/11-2",
+     "first_seen_hours_ago": 72,
+     "last_seen_hours_ago": 10
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "title": "Développeur Front-end React",
+   "company": "Spartel Logistics Tech",
+   "description": "Spartel Logistics Tech recrute un(e) Développeur Front-end React pour renforcer son équipe à Rabat.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en React et TypeScript.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 3 à 5 ans.\n- Maîtrise de : React, TypeScript, CSS, Git, Jest.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Rabat, Maroc",
+   "city": "Rabat",
+   "country": "Morocco",
+   "category": "Frontend",
+   "experience_level": "mid",
+   "contract_type": "CDI",
+   "work_mode": "on_site",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 16,
+   "status": "active",
+   "skills": [
+    "React",
+    "TypeScript",
+    "CSS",
+    "Git",
+    "Jest"
+   ],
+   "sources": [
+    {
+     "source_id": 1,
+     "original_url": "https://example.com/jobs/12-1",
+     "first_seen_hours_ago": 0,
+     "last_seen_hours_ago": 2
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "title": "QA Automation Engineer Junior",
+   "company": "Rif Analytics",
+   "description": "Rif Analytics recrute un(e) QA Automation Engineer pour renforcer son équipe à Tanger.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Selenium et Cypress.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 0 à 2 ans.\n- Maîtrise de : Selenium, Cypress, Java, CI/CD, Jira.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Tanger (télétravail)",
+   "city": "Tanger",
+   "country": "Morocco",
+   "category": "Quality",
+   "experience_level": "junior",
+   "contract_type": "CDI",
+   "work_mode": "remote",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 175,
+   "status": "active",
+   "skills": [
+    "Selenium",
+    "Cypress",
+    "Java",
+    "CI/CD",
+    "Jira"
+   ],
+   "sources": [
+    {
+     "source_id": 8,
+     "original_url": "https://example.com/jobs/13-8",
+     "first_seen_hours_ago": 168,
+     "last_seen_hours_ago": 6
+    },
+    {
+     "source_id": 2,
+     "original_url": "https://example.com/jobs/13-2",
+     "first_seen_hours_ago": 156,
+     "last_seen_hours_ago": 3
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "title": "Angular Developer Senior",
+   "company": "Majorelle Studio",
+   "description": "Majorelle Studio recrute un(e) Angular Developer pour renforcer son équipe à Casablanca.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Angular et TypeScript.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 5 ans et plus.\n- Maîtrise de : Angular, TypeScript, RxJS, SCSS, Git.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Casablanca, Maroc",
+   "city": "Casablanca",
+   "country": "Morocco",
+   "category": "Frontend",
+   "experience_level": "senior",
+   "contract_type": "freelance",
+   "work_mode": "hybrid",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 255,
+   "status": "active",
+   "skills": [
+    "Angular",
+    "TypeScript",
+    "RxJS",
+    "SCSS",
+    "Git"
+   ],
+   "sources": [
+    {
+     "source_id": 3,
+     "original_url": "https://example.com/jobs/14-3",
+     "first_seen_hours_ago": 240,
+     "last_seen_hours_ago": 7
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "title": "Data Analyst",
+   "company": "Bouregreg Digital",
+   "description": "Bouregreg Digital recrute un(e) Data Analyst pour renforcer son équipe à Casablanca.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en SQL et Power BI.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 3 à 5 ans.\n- Maîtrise de : SQL, Power BI, Python, Excel.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Casablanca, Maroc",
+   "city": "Casablanca",
+   "country": "Morocco",
+   "category": "Data",
+   "experience_level": "mid",
+   "contract_type": "CDI",
+   "work_mode": "unknown",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 206,
+   "status": "active",
+   "skills": [
+    "SQL",
+    "Power BI",
+    "Python",
+    "Excel"
+   ],
+   "sources": [
+    {
+     "source_id": 3,
+     "original_url": "https://example.com/jobs/15-3",
+     "first_seen_hours_ago": 192,
+     "last_seen_hours_ago": 1
+    },
+    {
+     "source_id": 7,
+     "original_url": "https://example.com/jobs/15-7",
+     "first_seen_hours_ago": 180,
+     "last_seen_hours_ago": 8
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "title": "Administrateur Systèmes Linux Senior",
+   "company": "Medina Commerce",
+   "description": "Medina Commerce recrute un(e) Administrateur Systèmes Linux pour renforcer son équipe à Tanger.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Linux et Bash.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 5 ans et plus.\n- Maîtrise de : Linux, Bash, Ansible, Networking.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Tanger, Maroc",
+   "city": "Tanger",
+   "country": "Morocco",
+   "category": "Infrastructure",
+   "experience_level": "senior",
+   "contract_type": "freelance",
+   "work_mode": "on_site",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 86,
+   "status": "active",
+   "skills": [
+    "Linux",
+    "Bash",
+    "Ansible",
+    "Networking"
+   ],
+   "sources": [
+    {
+     "source_id": 5,
+     "original_url": "https://example.com/jobs/16-5",
+     "first_seen_hours_ago": 72,
+     "last_seen_hours_ago": 1
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "title": "QA Automation Engineer Junior",
+   "company": "Majorelle Studio",
+   "description": "Majorelle Studio recrute un(e) QA Automation Engineer pour renforcer son équipe à Casablanca.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Selenium et Cypress.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 0 à 2 ans.\n- Maîtrise de : Selenium, Cypress, Java, CI/CD, Jira.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Casablanca, Maroc",
+   "city": "Casablanca",
+   "country": "Morocco",
+   "category": "Quality",
+   "experience_level": "junior",
+   "contract_type": "freelance",
+   "work_mode": "on_site",
+   "salary_min": 8000,
+   "salary_max": 11200,
+   "salary_currency": "MAD",
+   "published_hours_ago": 569,
+   "status": "active",
+   "skills": [
+    "Selenium",
+    "Cypress",
+    "Java",
+    "CI/CD",
+    "Jira"
+   ],
+   "sources": [
+    {
+     "source_id": 8,
+     "original_url": "https://example.com/jobs/17-8",
+     "first_seen_hours_ago": 552,
+     "last_seen_hours_ago": 10
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "title": "Développeur PHP Laravel Senior",
+   "company": "Rif Analytics",
+   "description": "Rif Analytics recrute un(e) Développeur PHP Laravel pour renforcer son équipe à Casablanca.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en PHP et Laravel.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 5 ans et plus.\n- Maîtrise de : PHP, Laravel, MySQL, REST APIs, Git.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Casablanca, Maroc",
+   "city": "Casablanca",
+   "country": "Morocco",
+   "category": "Backend",
+   "experience_level": "senior",
+   "contract_type": "CDI",
+   "work_mode": "unknown",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 63,
+   "status": "active",
+   "skills": [
+    "PHP",
+    "Laravel",
+    "MySQL",
+    "REST APIs",
+    "Git"
+   ],
+   "sources": [
+    {
+     "source_id": 8,
+     "original_url": "https://example.com/jobs/18-8",
+     "first_seen_hours_ago": 48,
+     "last_seen_hours_ago": 3
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "title": "Full Stack JavaScript Developer",
+   "company": "Rif Analytics",
+   "description": "Rif Analytics recrute un(e) Full Stack JavaScript Developer pour renforcer son équipe à Agadir.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Node.js et React.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 3 à 5 ans.\n- Maîtrise de : Node.js, React, TypeScript, MongoDB, Docker.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Agadir, Maroc",
+   "city": "Agadir",
+   "country": "Morocco",
+   "category": "Full stack",
+   "experience_level": "mid",
+   "contract_type": "CDD",
+   "work_mode": "unknown",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 817,
+   "status": "active",
+   "skills": [
+    "Node.js",
+    "React",
+    "TypeScript",
+    "MongoDB",
+    "Docker"
+   ],
+   "sources": [
+    {
+     "source_id": 3,
+     "original_url": "https://example.com/jobs/19-3",
+     "first_seen_hours_ago": 816,
+     "last_seen_hours_ago": 10
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "title": "Administrateur Systèmes Linux",
+   "company": "Sahara Data Labs",
+   "description": "Sahara Data Labs recrute un(e) Administrateur Systèmes Linux pour renforcer son équipe à Fès.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Linux et Bash.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 3 à 5 ans.\n- Maîtrise de : Linux, Bash, Ansible, Networking.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Fès, Maroc",
+   "city": "Fès",
+   "country": "Morocco",
+   "category": "Infrastructure",
+   "experience_level": "mid",
+   "contract_type": "CDI",
+   "work_mode": "hybrid",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 79,
+   "status": "active",
+   "skills": [
+    "Linux",
+    "Bash",
+    "Ansible",
+    "Networking"
+   ],
+   "sources": [
+    {
+     "source_id": 10,
+     "original_url": "https://example.com/jobs/20-10",
+     "first_seen_hours_ago": 72,
+     "last_seen_hours_ago": 4
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "title": "Développeur Full Stack Angular / Laravel",
+   "company": "Oasis Health Software",
+   "description": "Oasis Health Software recrute un(e) Développeur Full Stack Angular / Laravel pour renforcer son équipe à Marrakech.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Angular et TypeScript.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 3 à 5 ans.\n- Maîtrise de : Angular, TypeScript, Laravel, PHP, PostgreSQL.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Marrakech, Maroc",
+   "city": "Marrakech",
+   "country": "Morocco",
+   "category": "Full stack",
+   "experience_level": "mid",
+   "contract_type": "CDI",
+   "work_mode": "hybrid",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 630,
+   "status": "active",
+   "skills": [
+    "Angular",
+    "TypeScript",
+    "Laravel",
+    "PHP",
+    "PostgreSQL"
+   ],
+   "sources": [
+    {
+     "source_id": 10,
+     "original_url": "https://example.com/jobs/21-10",
+     "first_seen_hours_ago": 624,
+     "last_seen_hours_ago": 4
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "title": "QA Automation Engineer Junior",
+   "company": "Medina Commerce",
+   "description": "Medina Commerce recrute un(e) QA Automation Engineer pour renforcer son équipe à Agadir.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Selenium et Cypress.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 0 à 2 ans.\n- Maîtrise de : Selenium, Cypress, Java, CI/CD, Jira.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Agadir, Maroc",
+   "city": "Agadir",
+   "country": "Morocco",
+   "category": "Quality",
+   "experience_level": "junior",
+   "contract_type": "CDI",
+   "work_mode": "unknown",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 532,
+   "status": "active",
+   "skills": [
+    "Selenium",
+    "Cypress",
+    "Java",
+    "CI/CD",
+    "Jira"
+   ],
+   "sources": [
+    {
+     "source_id": 1,
+     "original_url": "https://example.com/jobs/22-1",
+     "first_seen_hours_ago": 528,
+     "last_seen_hours_ago": 11
+    },
+    {
+     "source_id": 5,
+     "original_url": "https://example.com/jobs/22-5",
+     "first_seen_hours_ago": 516,
+     "last_seen_hours_ago": 2
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "title": "Analyste Cybersécurité SOC Senior",
+   "company": "Bouregreg Digital",
+   "description": "Bouregreg Digital recrute un(e) Analyste Cybersécurité SOC pour renforcer son équipe à Rabat.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en SIEM et Linux.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 5 ans et plus.\n- Maîtrise de : SIEM, Linux, Networking, Python.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Rabat, Maroc",
+   "city": "Rabat",
+   "country": "Morocco",
+   "category": "Security",
+   "experience_level": "senior",
+   "contract_type": "CDI",
+   "work_mode": "on_site",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 583,
+   "status": "active",
+   "skills": [
+    "SIEM",
+    "Linux",
+    "Networking",
+    "Python"
+   ],
+   "sources": [
+    {
+     "source_id": 8,
+     "original_url": "https://example.com/jobs/23-8",
+     "first_seen_hours_ago": 576,
+     "last_seen_hours_ago": 11
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "title": "Data Engineer Senior",
+   "company": "Souss Agritech",
+   "description": "Souss Agritech recrute un(e) Data Engineer pour renforcer son équipe à Oujda.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Python et SQL.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 5 ans et plus.\n- Maîtrise de : Python, SQL, Spark, Airflow, PostgreSQL.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Oujda, Maroc",
+   "city": "Oujda",
+   "country": "Morocco",
+   "category": "Data",
+   "experience_level": "senior",
+   "contract_type": "CDI",
+   "work_mode": "on_site",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 52,
+   "status": "active",
+   "skills": [
+    "Python",
+    "SQL",
+    "Spark",
+    "Airflow",
+    "PostgreSQL"
+   ],
+   "sources": [
+    {
+     "source_id": 2,
+     "original_url": "https://example.com/jobs/24-2",
+     "first_seen_hours_ago": 48,
+     "last_seen_hours_ago": 11
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "title": "Développeur PHP Laravel Senior",
+   "company": "Atlas Cloud Systems",
+   "description": "Atlas Cloud Systems recrute un(e) Développeur PHP Laravel pour renforcer son équipe à Casablanca.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en PHP et Laravel.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 5 ans et plus.\n- Maîtrise de : PHP, Laravel, MySQL, REST APIs, Git.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Casablanca, Maroc",
+   "city": "Casablanca",
+   "country": "Morocco",
+   "category": "Backend",
+   "experience_level": "senior",
+   "contract_type": "freelance",
+   "work_mode": "on_site",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 10,
+   "status": "active",
+   "skills": [
+    "PHP",
+    "Laravel",
+    "MySQL",
+    "REST APIs",
+    "Git"
+   ],
+   "sources": [
+    {
+     "source_id": 3,
+     "original_url": "https://example.com/jobs/25-3",
+     "first_seen_hours_ago": 0,
+     "last_seen_hours_ago": 12
+    },
+    {
+     "source_id": 2,
+     "original_url": "https://example.com/jobs/25-2",
+     "first_seen_hours_ago": 0,
+     "last_seen_hours_ago": 1
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "title": "Développeur PHP Laravel Junior",
+   "company": "Atlas Cloud Systems",
+   "description": "Atlas Cloud Systems recrute un(e) Développeur PHP Laravel pour renforcer son équipe à Tanger.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en PHP et Laravel.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 0 à 2 ans.\n- Maîtrise de : PHP, Laravel, MySQL, REST APIs, Git.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Tanger, Maroc",
+   "city": "Tanger",
+   "country": "Morocco",
+   "category": "Backend",
+   "experience_level": "junior",
+   "contract_type": "CDI",
+   "work_mode": "on_site",
+   "salary_min": 8000,
+   "salary_max": 11200,
+   "salary_currency": "MAD",
+   "published_hours_ago": 505,
+   "status": "active",
+   "skills": [
+    "PHP",
+    "Laravel",
+    "MySQL",
+    "REST APIs",
+    "Git"
+   ],
+   "sources": [
+    {
+     "source_id": 10,
+     "original_url": "https://example.com/jobs/26-10",
+     "first_seen_hours_ago": 504,
+     "last_seen_hours_ago": 3
+    },
+    {
+     "source_id": 7,
+     "original_url": "https://example.com/jobs/26-7",
+     "first_seen_hours_ago": 492,
+     "last_seen_hours_ago": 1
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "title": "Ingénieur DevOps Junior",
+   "company": "Spartel Logistics Tech",
+   "description": "Spartel Logistics Tech recrute un(e) Ingénieur DevOps pour renforcer son équipe à Tanger.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Docker et Kubernetes.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 0 à 2 ans.\n- Maîtrise de : Docker, Kubernetes, CI/CD, Linux, Terraform.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Tanger, Maroc",
+   "city": "Tanger",
+   "country": "Morocco",
+   "category": "DevOps & Cloud",
+   "experience_level": "junior",
+   "contract_type": "CDI",
+   "work_mode": "on_site",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 255,
+   "status": "active",
+   "skills": [
+    "Docker",
+    "Kubernetes",
+    "CI/CD",
+    "Linux",
+    "Terraform"
+   ],
+   "sources": [
+    {
+     "source_id": 7,
+     "original_url": "https://example.com/jobs/27-7",
+     "first_seen_hours_ago": 240,
+     "last_seen_hours_ago": 11
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "title": "Full Stack JavaScript Developer",
+   "company": "Sahara Data Labs",
+   "description": "Sahara Data Labs recrute un(e) Full Stack JavaScript Developer pour renforcer son équipe à Oujda.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Node.js et React.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 3 à 5 ans.\n- Maîtrise de : Node.js, React, TypeScript, MongoDB, Docker.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Oujda, Maroc",
+   "city": "Oujda",
+   "country": "Morocco",
+   "category": "Full stack",
+   "experience_level": "mid",
+   "contract_type": "CDI",
+   "work_mode": "unknown",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 51,
+   "status": "active",
+   "skills": [
+    "Node.js",
+    "React",
+    "TypeScript",
+    "MongoDB",
+    "Docker"
+   ],
+   "sources": [
+    {
+     "source_id": 8,
+     "original_url": "https://example.com/jobs/28-8",
+     "first_seen_hours_ago": 48,
+     "last_seen_hours_ago": 3
+    },
+    {
+     "source_id": 5,
+     "original_url": "https://example.com/jobs/28-5",
+     "first_seen_hours_ago": 36,
+     "last_seen_hours_ago": 12
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "title": "Angular Developer",
+   "company": "Tafilalt Telecom Services",
+   "description": "Tafilalt Telecom Services recrute un(e) Angular Developer pour renforcer son équipe à Fès.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Angular et TypeScript.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 3 à 5 ans.\n- Maîtrise de : Angular, TypeScript, RxJS, SCSS, Git.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Fès, Maroc",
+   "city": "Fès",
+   "country": "Morocco",
+   "category": "Frontend",
+   "experience_level": "mid",
+   "contract_type": "freelance",
+   "work_mode": "unknown",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 440,
+   "status": "active",
+   "skills": [
+    "Angular",
+    "TypeScript",
+    "RxJS",
+    "SCSS",
+    "Git"
+   ],
+   "sources": [
+    {
+     "source_id": 1,
+     "original_url": "https://example.com/jobs/29-1",
+     "first_seen_hours_ago": 432,
+     "last_seen_hours_ago": 12
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "title": "Full Stack JavaScript Developer Junior",
+   "company": "Tafilalt Telecom Services",
+   "description": "Tafilalt Telecom Services recrute un(e) Full Stack JavaScript Developer pour renforcer son équipe à Kénitra.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Node.js et React.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 0 à 2 ans.\n- Maîtrise de : Node.js, React, TypeScript, MongoDB, Docker.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Kénitra (télétravail)",
+   "city": "Kénitra",
+   "country": "Morocco",
+   "category": "Full stack",
+   "experience_level": "junior",
+   "contract_type": "CDI",
+   "work_mode": "remote",
+   "salary_min": 8000,
+   "salary_max": 11200,
+   "salary_currency": "MAD",
+   "published_hours_ago": 33,
+   "status": "active",
+   "skills": [
+    "Node.js",
+    "React",
+    "TypeScript",
+    "MongoDB",
+    "Docker"
+   ],
+   "sources": [
+    {
+     "source_id": 3,
+     "original_url": "https://example.com/jobs/30-3",
+     "first_seen_hours_ago": 24,
+     "last_seen_hours_ago": 2
+    },
+    {
+     "source_id": 2,
+     "original_url": "https://example.com/jobs/30-2",
+     "first_seen_hours_ago": 12,
+     "last_seen_hours_ago": 11
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "title": "Data Engineer Junior",
+   "company": "Ifrane Cyber",
+   "description": "Ifrane Cyber recrute un(e) Data Engineer pour renforcer son équipe à Casablanca.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Python et SQL.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 0 à 2 ans.\n- Maîtrise de : Python, SQL, Spark, Airflow, PostgreSQL.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Casablanca, Maroc",
+   "city": "Casablanca",
+   "country": "Morocco",
+   "category": "Data",
+   "experience_level": "junior",
+   "contract_type": "CDI",
+   "work_mode": "hybrid",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 20,
+   "status": "active",
+   "skills": [
+    "Python",
+    "SQL",
+    "Spark",
+    "Airflow",
+    "PostgreSQL"
+   ],
+   "sources": [
+    {
+     "source_id": 10,
+     "original_url": "https://example.com/jobs/31-10",
+     "first_seen_hours_ago": 0,
+     "last_seen_hours_ago": 6
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "title": "Angular Developer",
+   "company": "Bouregreg Digital",
+   "description": "Bouregreg Digital recrute un(e) Angular Developer pour renforcer son équipe à Tanger.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Angular et TypeScript.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 3 à 5 ans.\n- Maîtrise de : Angular, TypeScript, RxJS, SCSS, Git.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Tanger, Maroc",
+   "city": "Tanger",
+   "country": "Morocco",
+   "category": "Frontend",
+   "experience_level": "mid",
+   "contract_type": "CDI",
+   "work_mode": "on_site",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 385,
+   "status": "active",
+   "skills": [
+    "Angular",
+    "TypeScript",
+    "RxJS",
+    "SCSS",
+    "Git"
+   ],
+   "sources": [
+    {
+     "source_id": 10,
+     "original_url": "https://example.com/jobs/32-10",
+     "first_seen_hours_ago": 384,
+     "last_seen_hours_ago": 5
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "title": "Stage PFE — Développement Web",
+   "company": "Anfa Fintech",
+   "description": "Anfa Fintech recrute un(e) Stage PFE — Développement Web pour renforcer son équipe à Casablanca.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en PHP et JavaScript.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : aucune.\n- Maîtrise de : PHP, JavaScript, MySQL, Git.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Casablanca, Maroc",
+   "city": "Casablanca",
+   "country": "Morocco",
+   "category": "Full stack",
+   "experience_level": "internship",
+   "contract_type": "internship",
+   "work_mode": "unknown",
+   "salary_min": 3000,
+   "salary_max": 4200,
+   "salary_currency": "MAD",
+   "published_hours_ago": 89,
+   "status": "active",
+   "skills": [
+    "PHP",
+    "JavaScript",
+    "MySQL",
+    "Git"
+   ],
+   "sources": [
+    {
+     "source_id": 9,
+     "original_url": "https://example.com/jobs/33-9",
+     "first_seen_hours_ago": 72,
+     "last_seen_hours_ago": 6
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "title": "Administrateur Systèmes Linux",
+   "company": "Medina Commerce",
+   "description": "Medina Commerce recrute un(e) Administrateur Systèmes Linux pour renforcer son équipe à Casablanca.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Linux et Bash.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 3 à 5 ans.\n- Maîtrise de : Linux, Bash, Ansible, Networking.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Casablanca, Maroc",
+   "city": "Casablanca",
+   "country": "Morocco",
+   "category": "Infrastructure",
+   "experience_level": "mid",
+   "contract_type": "CDD",
+   "work_mode": "hybrid",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 268,
+   "status": "active",
+   "skills": [
+    "Linux",
+    "Bash",
+    "Ansible",
+    "Networking"
+   ],
+   "sources": [
+    {
+     "source_id": 3,
+     "original_url": "https://example.com/jobs/34-3",
+     "first_seen_hours_ago": 264,
+     "last_seen_hours_ago": 6
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "title": "Développeur Mobile Flutter Junior",
+   "company": "Souss Agritech",
+   "description": "Souss Agritech recrute un(e) Développeur Mobile Flutter pour renforcer son équipe à Casablanca.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Flutter et Dart.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 0 à 2 ans.\n- Maîtrise de : Flutter, Dart, Firebase, REST APIs, Git.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Casablanca (télétravail)",
+   "city": "Casablanca",
+   "country": "Morocco",
+   "category": "Mobile",
+   "experience_level": "junior",
+   "contract_type": "CDI",
+   "work_mode": "remote",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 144,
+   "status": "active",
+   "skills": [
+    "Flutter",
+    "Dart",
+    "Firebase",
+    "REST APIs",
+    "Git"
+   ],
+   "sources": [
+    {
+     "source_id": 1,
+     "original_url": "https://example.com/jobs/35-1",
+     "first_seen_hours_ago": 144,
+     "last_seen_hours_ago": 2
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "title": "Administrateur Systèmes Linux",
+   "company": "Bouregreg Digital",
+   "description": "Bouregreg Digital recrute un(e) Administrateur Systèmes Linux pour renforcer son équipe à Agadir.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Linux et Bash.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 3 à 5 ans.\n- Maîtrise de : Linux, Bash, Ansible, Networking.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Agadir, Maroc",
+   "city": "Agadir",
+   "country": "Morocco",
+   "category": "Infrastructure",
+   "experience_level": "mid",
+   "contract_type": "CDI",
+   "work_mode": "unknown",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 140,
+   "status": "active",
+   "skills": [
+    "Linux",
+    "Bash",
+    "Ansible",
+    "Networking"
+   ],
+   "sources": [
+    {
+     "source_id": 7,
+     "original_url": "https://example.com/jobs/36-7",
+     "first_seen_hours_ago": 120,
+     "last_seen_hours_ago": 1
+    },
+    {
+     "source_id": 2,
+     "original_url": "https://example.com/jobs/36-2",
+     "first_seen_hours_ago": 108,
+     "last_seen_hours_ago": 9
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "title": "Full Stack JavaScript Developer",
+   "company": "Corniche Consulting",
+   "description": "Corniche Consulting recrute un(e) Full Stack JavaScript Developer pour renforcer son équipe à Casablanca.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Node.js et React.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 3 à 5 ans.\n- Maîtrise de : Node.js, React, TypeScript, MongoDB, Docker.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Casablanca, Maroc",
+   "city": "Casablanca",
+   "country": "Morocco",
+   "category": "Full stack",
+   "experience_level": "mid",
+   "contract_type": "CDI",
+   "work_mode": "hybrid",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 447,
+   "status": "active",
+   "skills": [
+    "Node.js",
+    "React",
+    "TypeScript",
+    "MongoDB",
+    "Docker"
+   ],
+   "sources": [
+    {
+     "source_id": 10,
+     "original_url": "https://example.com/jobs/37-10",
+     "first_seen_hours_ago": 432,
+     "last_seen_hours_ago": 12
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "title": "Ingénieur DevOps Junior",
+   "company": "Rif Analytics",
+   "description": "Rif Analytics recrute un(e) Ingénieur DevOps pour renforcer son équipe à Marrakech.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Docker et Kubernetes.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 0 à 2 ans.\n- Maîtrise de : Docker, Kubernetes, CI/CD, Linux, Terraform.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Marrakech (télétravail)",
+   "city": "Marrakech",
+   "country": "Morocco",
+   "category": "DevOps & Cloud",
+   "experience_level": "junior",
+   "contract_type": "CDD",
+   "work_mode": "remote",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 708,
+   "status": "active",
+   "skills": [
+    "Docker",
+    "Kubernetes",
+    "CI/CD",
+    "Linux",
+    "Terraform"
+   ],
+   "sources": [
+    {
+     "source_id": 5,
+     "original_url": "https://example.com/jobs/38-5",
+     "first_seen_hours_ago": 696,
+     "last_seen_hours_ago": 12
+    },
+    {
+     "source_id": 3,
+     "original_url": "https://example.com/jobs/38-3",
+     "first_seen_hours_ago": 684,
+     "last_seen_hours_ago": 4
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "title": "Angular Developer Senior",
+   "company": "Anfa Fintech",
+   "description": "Anfa Fintech recrute un(e) Angular Developer pour renforcer son équipe à Rabat.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Angular et TypeScript.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 5 ans et plus.\n- Maîtrise de : Angular, TypeScript, RxJS, SCSS, Git.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Rabat, Maroc",
+   "city": "Rabat",
+   "country": "Morocco",
+   "category": "Frontend",
+   "experience_level": "senior",
+   "contract_type": "freelance",
+   "work_mode": "on_site",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 1045,
+   "status": "unverified",
+   "skills": [
+    "Angular",
+    "TypeScript",
+    "RxJS",
+    "SCSS",
+    "Git"
+   ],
+   "sources": [
+    {
+     "source_id": 8,
+     "original_url": "https://example.com/jobs/39-8",
+     "first_seen_hours_ago": 1032,
+     "last_seen_hours_ago": 3
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "title": "Full Stack JavaScript Developer Junior",
+   "company": "Rif Analytics",
+   "description": "Rif Analytics recrute un(e) Full Stack JavaScript Developer pour renforcer son équipe à Fès.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Node.js et React.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 0 à 2 ans.\n- Maîtrise de : Node.js, React, TypeScript, MongoDB, Docker.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Fès (télétravail)",
+   "city": "Fès",
+   "country": "Morocco",
+   "category": "Full stack",
+   "experience_level": "junior",
+   "contract_type": "freelance",
+   "work_mode": "remote",
+   "salary_min": 8000,
+   "salary_max": 11200,
+   "salary_currency": "MAD",
+   "published_hours_ago": 6,
+   "status": "active",
+   "skills": [
+    "Node.js",
+    "React",
+    "TypeScript",
+    "MongoDB",
+    "Docker"
+   ],
+   "sources": [
+    {
+     "source_id": 6,
+     "original_url": "https://example.com/jobs/40-6",
+     "first_seen_hours_ago": 0,
+     "last_seen_hours_ago": 4
+    }
+   ]
+  },
+  {
+   "id": 41,
+   "title": "Cloud Engineer AWS Junior",
+   "company": "Medina Commerce",
+   "description": "Medina Commerce recrute un(e) Cloud Engineer AWS pour renforcer son équipe à Casablanca.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en AWS et Terraform.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 0 à 2 ans.\n- Maîtrise de : AWS, Terraform, Linux, Python, Docker.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Casablanca, Maroc",
+   "city": "Casablanca",
+   "country": "Morocco",
+   "category": "DevOps & Cloud",
+   "experience_level": "junior",
+   "contract_type": "CDI",
+   "work_mode": "hybrid",
+   "salary_min": 8000,
+   "salary_max": 11200,
+   "salary_currency": "MAD",
+   "published_hours_ago": 284,
+   "status": "active",
+   "skills": [
+    "AWS",
+    "Terraform",
+    "Linux",
+    "Python",
+    "Docker"
+   ],
+   "sources": [
+    {
+     "source_id": 5,
+     "original_url": "https://example.com/jobs/41-5",
+     "first_seen_hours_ago": 264,
+     "last_seen_hours_ago": 8
+    }
+   ]
+  },
+  {
+   "id": 42,
+   "title": "QA Automation Engineer",
+   "company": "Souss Agritech",
+   "description": "Souss Agritech recrute un(e) QA Automation Engineer pour renforcer son équipe à Fès.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Selenium et Cypress.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 3 à 5 ans.\n- Maîtrise de : Selenium, Cypress, Java, CI/CD, Jira.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Fès (télétravail)",
+   "city": "Fès",
+   "country": "Morocco",
+   "category": "Quality",
+   "experience_level": "mid",
+   "contract_type": "CDI",
+   "work_mode": "remote",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 131,
+   "status": "active",
+   "skills": [
+    "Selenium",
+    "Cypress",
+    "Java",
+    "CI/CD",
+    "Jira"
+   ],
+   "sources": [
+    {
+     "source_id": 8,
+     "original_url": "https://example.com/jobs/42-8",
+     "first_seen_hours_ago": 120,
+     "last_seen_hours_ago": 7
+    }
+   ]
+  },
+  {
+   "id": 43,
+   "title": "Administrateur Systèmes Linux Senior",
+   "company": "Ifrane Cyber",
+   "description": "Ifrane Cyber recrute un(e) Administrateur Systèmes Linux pour renforcer son équipe à Rabat.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Linux et Bash.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 5 ans et plus.\n- Maîtrise de : Linux, Bash, Ansible, Networking.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Rabat, Maroc",
+   "city": "Rabat",
+   "country": "Morocco",
+   "category": "Infrastructure",
+   "experience_level": "senior",
+   "contract_type": "CDI",
+   "work_mode": "hybrid",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 812,
+   "status": "active",
+   "skills": [
+    "Linux",
+    "Bash",
+    "Ansible",
+    "Networking"
+   ],
+   "sources": [
+    {
+     "source_id": 7,
+     "original_url": "https://example.com/jobs/43-7",
+     "first_seen_hours_ago": 792,
+     "last_seen_hours_ago": 12
+    }
+   ]
+  },
+  {
+   "id": 44,
+   "title": "Développeur Mobile Flutter",
+   "company": "Rif Analytics",
+   "description": "Rif Analytics recrute un(e) Développeur Mobile Flutter pour renforcer son équipe à Marrakech.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Flutter et Dart.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 3 à 5 ans.\n- Maîtrise de : Flutter, Dart, Firebase, REST APIs, Git.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Marrakech, Maroc",
+   "city": "Marrakech",
+   "country": "Morocco",
+   "category": "Mobile",
+   "experience_level": "mid",
+   "contract_type": "CDI",
+   "work_mode": "unknown",
+   "salary_min": 14000,
+   "salary_max": 19600,
+   "salary_currency": "MAD",
+   "published_hours_ago": 849,
+   "status": "active",
+   "skills": [
+    "Flutter",
+    "Dart",
+    "Firebase",
+    "REST APIs",
+    "Git"
+   ],
+   "sources": [
+    {
+     "source_id": 10,
+     "original_url": "https://example.com/jobs/44-10",
+     "first_seen_hours_ago": 840,
+     "last_seen_hours_ago": 8
+    }
+   ]
+  },
+  {
+   "id": 45,
+   "title": "Data Analyst Senior",
+   "company": "Sahara Data Labs",
+   "description": "Sahara Data Labs recrute un(e) Data Analyst pour renforcer son équipe à Rabat.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en SQL et Power BI.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 5 ans et plus.\n- Maîtrise de : SQL, Power BI, Python, Excel.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Rabat (télétravail)",
+   "city": "Rabat",
+   "country": "Morocco",
+   "category": "Data",
+   "experience_level": "senior",
+   "contract_type": "CDD",
+   "work_mode": "remote",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 186,
+   "status": "active",
+   "skills": [
+    "SQL",
+    "Power BI",
+    "Python",
+    "Excel"
+   ],
+   "sources": [
+    {
+     "source_id": 2,
+     "original_url": "https://example.com/jobs/45-2",
+     "first_seen_hours_ago": 168,
+     "last_seen_hours_ago": 5
+    }
+   ]
+  },
+  {
+   "id": 46,
+   "title": "Cloud Engineer AWS",
+   "company": "Kasbah Games",
+   "description": "Kasbah Games recrute un(e) Cloud Engineer AWS pour renforcer son équipe à Tanger.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en AWS et Terraform.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 3 à 5 ans.\n- Maîtrise de : AWS, Terraform, Linux, Python, Docker.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Tanger, Maroc",
+   "city": "Tanger",
+   "country": "Morocco",
+   "category": "DevOps & Cloud",
+   "experience_level": "mid",
+   "contract_type": "CDI",
+   "work_mode": "hybrid",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 67,
+   "status": "active",
+   "skills": [
+    "AWS",
+    "Terraform",
+    "Linux",
+    "Python",
+    "Docker"
+   ],
+   "sources": [
+    {
+     "source_id": 8,
+     "original_url": "https://example.com/jobs/46-8",
+     "first_seen_hours_ago": 48,
+     "last_seen_hours_ago": 4
+    },
+    {
+     "source_id": 10,
+     "original_url": "https://example.com/jobs/46-10",
+     "first_seen_hours_ago": 36,
+     "last_seen_hours_ago": 4
+    }
+   ]
+  },
+  {
+   "id": 47,
+   "title": "Administrateur Systèmes Linux Junior",
+   "company": "Spartel Logistics Tech",
+   "description": "Spartel Logistics Tech recrute un(e) Administrateur Systèmes Linux pour renforcer son équipe à Tanger.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Linux et Bash.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 0 à 2 ans.\n- Maîtrise de : Linux, Bash, Ansible, Networking.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Tanger, Maroc",
+   "city": "Tanger",
+   "country": "Morocco",
+   "category": "Infrastructure",
+   "experience_level": "junior",
+   "contract_type": "CDD",
+   "work_mode": "unknown",
+   "salary_min": 8000,
+   "salary_max": 11200,
+   "salary_currency": "MAD",
+   "published_hours_ago": 7,
+   "status": "active",
+   "skills": [
+    "Linux",
+    "Bash",
+    "Ansible",
+    "Networking"
+   ],
+   "sources": [
+    {
+     "source_id": 3,
+     "original_url": "https://example.com/jobs/47-3",
+     "first_seen_hours_ago": 0,
+     "last_seen_hours_ago": 9
+    }
+   ]
+  },
+  {
+   "id": 48,
+   "title": "Data Engineer Junior",
+   "company": "Medina Commerce",
+   "description": "Medina Commerce recrute un(e) Data Engineer pour renforcer son équipe à Casablanca.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Python et SQL.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 0 à 2 ans.\n- Maîtrise de : Python, SQL, Spark, Airflow, PostgreSQL.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Casablanca, Maroc",
+   "city": "Casablanca",
+   "country": "Morocco",
+   "category": "Data",
+   "experience_level": "junior",
+   "contract_type": "freelance",
+   "work_mode": "unknown",
+   "salary_min": 8000,
+   "salary_max": 11200,
+   "salary_currency": "MAD",
+   "published_hours_ago": 76,
+   "status": "active",
+   "skills": [
+    "Python",
+    "SQL",
+    "Spark",
+    "Airflow",
+    "PostgreSQL"
+   ],
+   "sources": [
+    {
+     "source_id": 10,
+     "original_url": "https://example.com/jobs/48-10",
+     "first_seen_hours_ago": 72,
+     "last_seen_hours_ago": 4
+    },
+    {
+     "source_id": 6,
+     "original_url": "https://example.com/jobs/48-6",
+     "first_seen_hours_ago": 60,
+     "last_seen_hours_ago": 3
+    }
+   ]
+  },
+  {
+   "id": 49,
+   "title": "Angular Developer Senior",
+   "company": "Spartel Logistics Tech",
+   "description": "Spartel Logistics Tech recrute un(e) Angular Developer pour renforcer son équipe à Rabat.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Angular et TypeScript.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 5 ans et plus.\n- Maîtrise de : Angular, TypeScript, RxJS, SCSS, Git.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Rabat, Maroc",
+   "city": "Rabat",
+   "country": "Morocco",
+   "category": "Frontend",
+   "experience_level": "senior",
+   "contract_type": "CDD",
+   "work_mode": "hybrid",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 1026,
+   "status": "unverified",
+   "skills": [
+    "Angular",
+    "TypeScript",
+    "RxJS",
+    "SCSS",
+    "Git"
+   ],
+   "sources": [
+    {
+     "source_id": 3,
+     "original_url": "https://example.com/jobs/49-3",
+     "first_seen_hours_ago": 1008,
+     "last_seen_hours_ago": 5
+    }
+   ]
+  },
+  {
+   "id": 50,
+   "title": "Analyste Cybersécurité SOC",
+   "company": "Sahara Data Labs",
+   "description": "Sahara Data Labs recrute un(e) Analyste Cybersécurité SOC pour renforcer son équipe à Kénitra.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en SIEM et Linux.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 3 à 5 ans.\n- Maîtrise de : SIEM, Linux, Networking, Python.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Kénitra, Maroc",
+   "city": "Kénitra",
+   "country": "Morocco",
+   "category": "Security",
+   "experience_level": "mid",
+   "contract_type": "CDI",
+   "work_mode": "on_site",
+   "salary_min": 14000,
+   "salary_max": 19600,
+   "salary_currency": "MAD",
+   "published_hours_ago": 54,
+   "status": "active",
+   "skills": [
+    "SIEM",
+    "Linux",
+    "Networking",
+    "Python"
+   ],
+   "sources": [
+    {
+     "source_id": 5,
+     "original_url": "https://example.com/jobs/50-5",
+     "first_seen_hours_ago": 48,
+     "last_seen_hours_ago": 1
+    },
+    {
+     "source_id": 9,
+     "original_url": "https://example.com/jobs/50-9",
+     "first_seen_hours_ago": 36,
+     "last_seen_hours_ago": 2
+    }
+   ]
+  },
+  {
+   "id": 51,
+   "title": "Stage PFE — Développement Web",
+   "company": "Souss Agritech",
+   "description": "Souss Agritech recrute un(e) Stage PFE — Développement Web pour renforcer son équipe à Casablanca.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en PHP et JavaScript.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : aucune.\n- Maîtrise de : PHP, JavaScript, MySQL, Git.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Casablanca, Maroc",
+   "city": "Casablanca",
+   "country": "Morocco",
+   "category": "Full stack",
+   "experience_level": "internship",
+   "contract_type": "internship",
+   "work_mode": "on_site",
+   "salary_min": 3000,
+   "salary_max": 4200,
+   "salary_currency": "MAD",
+   "published_hours_ago": 236,
+   "status": "active",
+   "skills": [
+    "PHP",
+    "JavaScript",
+    "MySQL",
+    "Git"
+   ],
+   "sources": [
+    {
+     "source_id": 1,
+     "original_url": "https://example.com/jobs/51-1",
+     "first_seen_hours_ago": 216,
+     "last_seen_hours_ago": 1
+    }
+   ]
+  },
+  {
+   "id": 52,
+   "title": "Développeur .NET C#",
+   "company": "Tafilalt Telecom Services",
+   "description": "Tafilalt Telecom Services recrute un(e) Développeur .NET C# pour renforcer son équipe à Casablanca.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en C# et .NET.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 3 à 5 ans.\n- Maîtrise de : C#, .NET, SQL Server, Azure, REST APIs.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Casablanca, Maroc",
+   "city": "Casablanca",
+   "country": "Morocco",
+   "category": "Backend",
+   "experience_level": "mid",
+   "contract_type": "freelance",
+   "work_mode": "hybrid",
+   "salary_min": 14000,
+   "salary_max": 19600,
+   "salary_currency": "MAD",
+   "published_hours_ago": 250,
+   "status": "active",
+   "skills": [
+    "C#",
+    ".NET",
+    "SQL Server",
+    "Azure",
+    "REST APIs"
+   ],
+   "sources": [
+    {
+     "source_id": 7,
+     "original_url": "https://example.com/jobs/52-7",
+     "first_seen_hours_ago": 240,
+     "last_seen_hours_ago": 7
+    },
+    {
+     "source_id": 3,
+     "original_url": "https://example.com/jobs/52-3",
+     "first_seen_hours_ago": 228,
+     "last_seen_hours_ago": 10
+    }
+   ]
+  },
+  {
+   "id": 53,
+   "title": "Stage PFE — Développement Web",
+   "company": "Tafilalt Telecom Services",
+   "description": "Tafilalt Telecom Services recrute un(e) Stage PFE — Développement Web pour renforcer son équipe à Oujda.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en PHP et JavaScript.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : aucune.\n- Maîtrise de : PHP, JavaScript, MySQL, Git.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Oujda, Maroc",
+   "city": "Oujda",
+   "country": "Morocco",
+   "category": "Full stack",
+   "experience_level": "internship",
+   "contract_type": "internship",
+   "work_mode": "hybrid",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 278,
+   "status": "active",
+   "skills": [
+    "PHP",
+    "JavaScript",
+    "MySQL",
+    "Git"
+   ],
+   "sources": [
+    {
+     "source_id": 5,
+     "original_url": "https://example.com/jobs/53-5",
+     "first_seen_hours_ago": 264,
+     "last_seen_hours_ago": 2
+    }
+   ]
+  },
+  {
+   "id": 54,
+   "title": "Développeur PHP Laravel",
+   "company": "Ifrane Cyber",
+   "description": "Ifrane Cyber recrute un(e) Développeur PHP Laravel pour renforcer son équipe à Tanger.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en PHP et Laravel.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 3 à 5 ans.\n- Maîtrise de : PHP, Laravel, MySQL, REST APIs, Git.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Tanger, Maroc",
+   "city": "Tanger",
+   "country": "Morocco",
+   "category": "Backend",
+   "experience_level": "mid",
+   "contract_type": "CDI",
+   "work_mode": "on_site",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 199,
+   "status": "active",
+   "skills": [
+    "PHP",
+    "Laravel",
+    "MySQL",
+    "REST APIs",
+    "Git"
+   ],
+   "sources": [
+    {
+     "source_id": 7,
+     "original_url": "https://example.com/jobs/54-7",
+     "first_seen_hours_ago": 192,
+     "last_seen_hours_ago": 2
+    },
+    {
+     "source_id": 8,
+     "original_url": "https://example.com/jobs/54-8",
+     "first_seen_hours_ago": 180,
+     "last_seen_hours_ago": 11
+    }
+   ]
+  },
+  {
+   "id": 55,
+   "title": "Backend Developer (Java Spring) Junior",
+   "company": "Atlas Cloud Systems",
+   "description": "Atlas Cloud Systems recrute un(e) Backend Developer (Java Spring) pour renforcer son équipe à Tanger.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Java et Spring Boot.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 0 à 2 ans.\n- Maîtrise de : Java, Spring Boot, PostgreSQL, Docker, Microservices.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Tanger, Maroc",
+   "city": "Tanger",
+   "country": "Morocco",
+   "category": "Backend",
+   "experience_level": "junior",
+   "contract_type": "CDI",
+   "work_mode": "on_site",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 98,
+   "status": "active",
+   "skills": [
+    "Java",
+    "Spring Boot",
+    "PostgreSQL",
+    "Docker",
+    "Microservices"
+   ],
+   "sources": [
+    {
+     "source_id": 5,
+     "original_url": "https://example.com/jobs/55-5",
+     "first_seen_hours_ago": 96,
+     "last_seen_hours_ago": 2
+    }
+   ]
+  },
+  {
+   "id": 56,
+   "title": "Développeur .NET C# Junior",
+   "company": "Medina Commerce",
+   "description": "Medina Commerce recrute un(e) Développeur .NET C# pour renforcer son équipe à Casablanca.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en C# et .NET.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 0 à 2 ans.\n- Maîtrise de : C#, .NET, SQL Server, Azure, REST APIs.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Casablanca (télétravail)",
+   "city": "Casablanca",
+   "country": "Morocco",
+   "category": "Backend",
+   "experience_level": "junior",
+   "contract_type": "freelance",
+   "work_mode": "remote",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 422,
+   "status": "active",
+   "skills": [
+    "C#",
+    ".NET",
+    "SQL Server",
+    "Azure",
+    "REST APIs"
+   ],
+   "sources": [
+    {
+     "source_id": 9,
+     "original_url": "https://example.com/jobs/56-9",
+     "first_seen_hours_ago": 408,
+     "last_seen_hours_ago": 5
+    }
+   ]
+  },
+  {
+   "id": 57,
+   "title": "Développeur Front-end React Junior",
+   "company": "Atlas Cloud Systems",
+   "description": "Atlas Cloud Systems recrute un(e) Développeur Front-end React pour renforcer son équipe à Fès.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en React et TypeScript.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 0 à 2 ans.\n- Maîtrise de : React, TypeScript, CSS, Git, Jest.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Fès (télétravail)",
+   "city": "Fès",
+   "country": "Morocco",
+   "category": "Frontend",
+   "experience_level": "junior",
+   "contract_type": "CDI",
+   "work_mode": "remote",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 764,
+   "status": "active",
+   "skills": [
+    "React",
+    "TypeScript",
+    "CSS",
+    "Git",
+    "Jest"
+   ],
+   "sources": [
+    {
+     "source_id": 3,
+     "original_url": "https://example.com/jobs/57-3",
+     "first_seen_hours_ago": 744,
+     "last_seen_hours_ago": 3
+    },
+    {
+     "source_id": 1,
+     "original_url": "https://example.com/jobs/57-1",
+     "first_seen_hours_ago": 732,
+     "last_seen_hours_ago": 4
+    }
+   ]
+  },
+  {
+   "id": 58,
+   "title": "Cloud Engineer AWS Junior",
+   "company": "Rif Analytics",
+   "description": "Rif Analytics recrute un(e) Cloud Engineer AWS pour renforcer son équipe à Casablanca.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en AWS et Terraform.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 0 à 2 ans.\n- Maîtrise de : AWS, Terraform, Linux, Python, Docker.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Casablanca, Maroc",
+   "city": "Casablanca",
+   "country": "Morocco",
+   "category": "DevOps & Cloud",
+   "experience_level": "junior",
+   "contract_type": "freelance",
+   "work_mode": "on_site",
+   "salary_min": 8000,
+   "salary_max": 11200,
+   "salary_currency": "MAD",
+   "published_hours_ago": 299,
+   "status": "active",
+   "skills": [
+    "AWS",
+    "Terraform",
+    "Linux",
+    "Python",
+    "Docker"
+   ],
+   "sources": [
+    {
+     "source_id": 1,
+     "original_url": "https://example.com/jobs/58-1",
+     "first_seen_hours_ago": 288,
+     "last_seen_hours_ago": 6
+    }
+   ]
+  },
+  {
+   "id": 59,
+   "title": "Développeur PHP Laravel Junior",
+   "company": "Spartel Logistics Tech",
+   "description": "Spartel Logistics Tech recrute un(e) Développeur PHP Laravel pour renforcer son équipe à Agadir.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en PHP et Laravel.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 0 à 2 ans.\n- Maîtrise de : PHP, Laravel, MySQL, REST APIs, Git.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Agadir, Maroc",
+   "city": "Agadir",
+   "country": "Morocco",
+   "category": "Backend",
+   "experience_level": "junior",
+   "contract_type": "CDD",
+   "work_mode": "hybrid",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 417,
+   "status": "active",
+   "skills": [
+    "PHP",
+    "Laravel",
+    "MySQL",
+    "REST APIs",
+    "Git"
+   ],
+   "sources": [
+    {
+     "source_id": 10,
+     "original_url": "https://example.com/jobs/59-10",
+     "first_seen_hours_ago": 408,
+     "last_seen_hours_ago": 5
+    },
+    {
+     "source_id": 6,
+     "original_url": "https://example.com/jobs/59-6",
+     "first_seen_hours_ago": 396,
+     "last_seen_hours_ago": 5
+    }
+   ]
+  },
+  {
+   "id": 60,
+   "title": "Développeur Mobile Flutter",
+   "company": "Atlas Cloud Systems",
+   "description": "Atlas Cloud Systems recrute un(e) Développeur Mobile Flutter pour renforcer son équipe à Casablanca.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Flutter et Dart.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 3 à 5 ans.\n- Maîtrise de : Flutter, Dart, Firebase, REST APIs, Git.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Casablanca (télétravail)",
+   "city": "Casablanca",
+   "country": "Morocco",
+   "category": "Mobile",
+   "experience_level": "mid",
+   "contract_type": "CDD",
+   "work_mode": "remote",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 14,
+   "status": "active",
+   "skills": [
+    "Flutter",
+    "Dart",
+    "Firebase",
+    "REST APIs",
+    "Git"
+   ],
+   "sources": [
+    {
+     "source_id": 10,
+     "original_url": "https://example.com/jobs/60-10",
+     "first_seen_hours_ago": 0,
+     "last_seen_hours_ago": 12
+    }
+   ]
+  },
+  {
+   "id": 61,
+   "title": "Développeur PHP Laravel Senior",
+   "company": "Kasbah Games",
+   "description": "Kasbah Games recrute un(e) Développeur PHP Laravel pour renforcer son équipe à Casablanca.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en PHP et Laravel.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 5 ans et plus.\n- Maîtrise de : PHP, Laravel, MySQL, REST APIs, Git.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Casablanca, Maroc",
+   "city": "Casablanca",
+   "country": "Morocco",
+   "category": "Backend",
+   "experience_level": "senior",
+   "contract_type": "CDD",
+   "work_mode": "unknown",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 288,
+   "status": "active",
+   "skills": [
+    "PHP",
+    "Laravel",
+    "MySQL",
+    "REST APIs",
+    "Git"
+   ],
+   "sources": [
+    {
+     "source_id": 5,
+     "original_url": "https://example.com/jobs/61-5",
+     "first_seen_hours_ago": 288,
+     "last_seen_hours_ago": 12
+    }
+   ]
+  },
+  {
+   "id": 62,
+   "title": "Analyste Cybersécurité SOC",
+   "company": "Sahara Data Labs",
+   "description": "Sahara Data Labs recrute un(e) Analyste Cybersécurité SOC pour renforcer son équipe à Marrakech.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en SIEM et Linux.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 3 à 5 ans.\n- Maîtrise de : SIEM, Linux, Networking, Python.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Marrakech (télétravail)",
+   "city": "Marrakech",
+   "country": "Morocco",
+   "category": "Security",
+   "experience_level": "mid",
+   "contract_type": "freelance",
+   "work_mode": "remote",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 26,
+   "status": "active",
+   "skills": [
+    "SIEM",
+    "Linux",
+    "Networking",
+    "Python"
+   ],
+   "sources": [
+    {
+     "source_id": 9,
+     "original_url": "https://example.com/jobs/62-9",
+     "first_seen_hours_ago": 24,
+     "last_seen_hours_ago": 1
+    }
+   ]
+  },
+  {
+   "id": 63,
+   "title": "Angular Developer Senior",
+   "company": "Tafilalt Telecom Services",
+   "description": "Tafilalt Telecom Services recrute un(e) Angular Developer pour renforcer son équipe à Tanger.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Angular et TypeScript.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 5 ans et plus.\n- Maîtrise de : Angular, TypeScript, RxJS, SCSS, Git.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Tanger, Maroc",
+   "city": "Tanger",
+   "country": "Morocco",
+   "category": "Frontend",
+   "experience_level": "senior",
+   "contract_type": "CDI",
+   "work_mode": "on_site",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 881,
+   "status": "active",
+   "skills": [
+    "Angular",
+    "TypeScript",
+    "RxJS",
+    "SCSS",
+    "Git"
+   ],
+   "sources": [
+    {
+     "source_id": 5,
+     "original_url": "https://example.com/jobs/63-5",
+     "first_seen_hours_ago": 864,
+     "last_seen_hours_ago": 5
+    }
+   ]
+  },
+  {
+   "id": 64,
+   "title": "Administrateur Systèmes Linux Junior",
+   "company": "Oasis Health Software",
+   "description": "Oasis Health Software recrute un(e) Administrateur Systèmes Linux pour renforcer son équipe à Casablanca.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Linux et Bash.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 0 à 2 ans.\n- Maîtrise de : Linux, Bash, Ansible, Networking.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Casablanca, Maroc",
+   "city": "Casablanca",
+   "country": "Morocco",
+   "category": "Infrastructure",
+   "experience_level": "junior",
+   "contract_type": "CDI",
+   "work_mode": "hybrid",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 738,
+   "status": "active",
+   "skills": [
+    "Linux",
+    "Bash",
+    "Ansible",
+    "Networking"
+   ],
+   "sources": [
+    {
+     "source_id": 3,
+     "original_url": "https://example.com/jobs/64-3",
+     "first_seen_hours_ago": 720,
+     "last_seen_hours_ago": 2
+    }
+   ]
+  },
+  {
+   "id": 65,
+   "title": "Stage PFE — Développement Web",
+   "company": "Corniche Consulting",
+   "description": "Corniche Consulting recrute un(e) Stage PFE — Développement Web pour renforcer son équipe à Oujda.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en PHP et JavaScript.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : aucune.\n- Maîtrise de : PHP, JavaScript, MySQL, Git.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Oujda (télétravail)",
+   "city": "Oujda",
+   "country": "Morocco",
+   "category": "Full stack",
+   "experience_level": "internship",
+   "contract_type": "internship",
+   "work_mode": "remote",
+   "salary_min": 3000,
+   "salary_max": 4200,
+   "salary_currency": "MAD",
+   "published_hours_ago": 115,
+   "status": "active",
+   "skills": [
+    "PHP",
+    "JavaScript",
+    "MySQL",
+    "Git"
+   ],
+   "sources": [
+    {
+     "source_id": 6,
+     "original_url": "https://example.com/jobs/65-6",
+     "first_seen_hours_ago": 96,
+     "last_seen_hours_ago": 6
+    }
+   ]
+  },
+  {
+   "id": 66,
+   "title": "Développeur .NET C#",
+   "company": "Anfa Fintech",
+   "description": "Anfa Fintech recrute un(e) Développeur .NET C# pour renforcer son équipe à Casablanca.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en C# et .NET.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 3 à 5 ans.\n- Maîtrise de : C#, .NET, SQL Server, Azure, REST APIs.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Casablanca, Maroc",
+   "city": "Casablanca",
+   "country": "Morocco",
+   "category": "Backend",
+   "experience_level": "mid",
+   "contract_type": "CDD",
+   "work_mode": "unknown",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 130,
+   "status": "active",
+   "skills": [
+    "C#",
+    ".NET",
+    "SQL Server",
+    "Azure",
+    "REST APIs"
+   ],
+   "sources": [
+    {
+     "source_id": 1,
+     "original_url": "https://example.com/jobs/66-1",
+     "first_seen_hours_ago": 120,
+     "last_seen_hours_ago": 7
+    }
+   ]
+  },
+  {
+   "id": 67,
+   "title": "Angular Developer Senior",
+   "company": "Atlas Cloud Systems",
+   "description": "Atlas Cloud Systems recrute un(e) Angular Developer pour renforcer son équipe à Casablanca.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Angular et TypeScript.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 5 ans et plus.\n- Maîtrise de : Angular, TypeScript, RxJS, SCSS, Git.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Casablanca, Maroc",
+   "city": "Casablanca",
+   "country": "Morocco",
+   "category": "Frontend",
+   "experience_level": "senior",
+   "contract_type": "freelance",
+   "work_mode": "on_site",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 354,
+   "status": "active",
+   "skills": [
+    "Angular",
+    "TypeScript",
+    "RxJS",
+    "SCSS",
+    "Git"
+   ],
+   "sources": [
+    {
+     "source_id": 2,
+     "original_url": "https://example.com/jobs/67-2",
+     "first_seen_hours_ago": 336,
+     "last_seen_hours_ago": 7
+    },
+    {
+     "source_id": 7,
+     "original_url": "https://example.com/jobs/67-7",
+     "first_seen_hours_ago": 324,
+     "last_seen_hours_ago": 11
+    }
+   ]
+  },
+  {
+   "id": 68,
+   "title": "Stage PFE — Développement Web",
+   "company": "Medina Commerce",
+   "description": "Medina Commerce recrute un(e) Stage PFE — Développement Web pour renforcer son équipe à Tanger.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en PHP et JavaScript.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : aucune.\n- Maîtrise de : PHP, JavaScript, MySQL, Git.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Tanger (télétravail)",
+   "city": "Tanger",
+   "country": "Morocco",
+   "category": "Full stack",
+   "experience_level": "internship",
+   "contract_type": "internship",
+   "work_mode": "remote",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 571,
+   "status": "active",
+   "skills": [
+    "PHP",
+    "JavaScript",
+    "MySQL",
+    "Git"
+   ],
+   "sources": [
+    {
+     "source_id": 6,
+     "original_url": "https://example.com/jobs/68-6",
+     "first_seen_hours_ago": 552,
+     "last_seen_hours_ago": 11
+    }
+   ]
+  },
+  {
+   "id": 69,
+   "title": "Développeur Front-end React",
+   "company": "Ifrane Cyber",
+   "description": "Ifrane Cyber recrute un(e) Développeur Front-end React pour renforcer son équipe à Rabat.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en React et TypeScript.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 3 à 5 ans.\n- Maîtrise de : React, TypeScript, CSS, Git, Jest.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Rabat, Maroc",
+   "city": "Rabat",
+   "country": "Morocco",
+   "category": "Frontend",
+   "experience_level": "mid",
+   "contract_type": "CDI",
+   "work_mode": "on_site",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 620,
+   "status": "active",
+   "skills": [
+    "React",
+    "TypeScript",
+    "CSS",
+    "Git",
+    "Jest"
+   ],
+   "sources": [
+    {
+     "source_id": 1,
+     "original_url": "https://example.com/jobs/69-1",
+     "first_seen_hours_ago": 600,
+     "last_seen_hours_ago": 12
+    }
+   ]
+  },
+  {
+   "id": 70,
+   "title": "Angular Developer",
+   "company": "Tafilalt Telecom Services",
+   "description": "Tafilalt Telecom Services recrute un(e) Angular Developer pour renforcer son équipe à Casablanca.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Angular et TypeScript.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 3 à 5 ans.\n- Maîtrise de : Angular, TypeScript, RxJS, SCSS, Git.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Casablanca, Maroc",
+   "city": "Casablanca",
+   "country": "Morocco",
+   "category": "Frontend",
+   "experience_level": "mid",
+   "contract_type": "CDI",
+   "work_mode": "on_site",
+   "salary_min": 14000,
+   "salary_max": 19600,
+   "salary_currency": "MAD",
+   "published_hours_ago": 482,
+   "status": "active",
+   "skills": [
+    "Angular",
+    "TypeScript",
+    "RxJS",
+    "SCSS",
+    "Git"
+   ],
+   "sources": [
+    {
+     "source_id": 9,
+     "original_url": "https://example.com/jobs/70-9",
+     "first_seen_hours_ago": 480,
+     "last_seen_hours_ago": 7
+    }
+   ]
+  },
+  {
+   "id": 71,
+   "title": "Analyste Cybersécurité SOC Senior",
+   "company": "Atlas Cloud Systems",
+   "description": "Atlas Cloud Systems recrute un(e) Analyste Cybersécurité SOC pour renforcer son équipe à Rabat.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en SIEM et Linux.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 5 ans et plus.\n- Maîtrise de : SIEM, Linux, Networking, Python.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Rabat, Maroc",
+   "city": "Rabat",
+   "country": "Morocco",
+   "category": "Security",
+   "experience_level": "senior",
+   "contract_type": "CDI",
+   "work_mode": "unknown",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 384,
+   "status": "active",
+   "skills": [
+    "SIEM",
+    "Linux",
+    "Networking",
+    "Python"
+   ],
+   "sources": [
+    {
+     "source_id": 2,
+     "original_url": "https://example.com/jobs/71-2",
+     "first_seen_hours_ago": 384,
+     "last_seen_hours_ago": 2
+    }
+   ]
+  },
+  {
+   "id": 72,
+   "title": "Data Engineer Senior",
+   "company": "Corniche Consulting",
+   "description": "Corniche Consulting recrute un(e) Data Engineer pour renforcer son équipe à Oujda.\n\nMissions :\n- Concevoir, développer et maintenir des fonctionnalités en Python et SQL.\n- Participer aux revues de code et aux rituels agiles (Scrum).\n- Rédiger la documentation technique et les tests automatisés.\n\nProfil recherché :\n- Expérience : 5 ans et plus.\n- Maîtrise de : Python, SQL, Spark, Airflow, PostgreSQL.\n- Bon niveau de français ; l’anglais technique est un plus.",
+   "location": "Oujda, Maroc",
+   "city": "Oujda",
+   "country": "Morocco",
+   "category": "Data",
+   "experience_level": "senior",
+   "contract_type": "CDI",
+   "work_mode": "hybrid",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "published_hours_ago": 782,
+   "status": "active",
+   "skills": [
+    "Python",
+    "SQL",
+    "Spark",
+    "Airflow",
+    "PostgreSQL"
+   ],
+   "sources": [
+    {
+     "source_id": 10,
+     "original_url": "https://example.com/jobs/72-10",
+     "first_seen_hours_ago": 768,
+     "last_seen_hours_ago": 6
+    }
+   ]
+  }
+ ]
+}
