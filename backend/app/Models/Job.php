@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Support\Text;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -17,8 +18,11 @@ class Job extends Model
     use HasFactory;
 
     public const EXPERIENCE_LEVELS = ['internship', 'junior', 'mid', 'senior'];
+
     public const CONTRACT_TYPES = ['CDI', 'CDD', 'internship', 'freelance'];
+
     public const WORK_MODES = ['on_site', 'hybrid', 'remote', 'unknown'];
+
     public const STATUSES = ['active', 'expired', 'closed', 'unverified'];
 
     protected $fillable = [
@@ -63,5 +67,18 @@ class Job extends Model
     public function savedBy(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'saved_jobs');
+    }
+
+    /** Everything JobResource shows: the relations, plus is_saved and match_score for this user. */
+    public function scopeWithUserData(Builder $query, ?User $user): void
+    {
+        $query->with(['company', 'skills', 'sources']);
+
+        if ($user) {
+            $query
+                ->withExists(['savedBy as is_saved' => fn ($s) => $s->whereKey($user->getKey())])
+                ->addSelect(['match_score' => JobMatch::query()->select('score')
+                    ->whereColumn('job_id', 'jobs.id')->where('user_id', $user->getKey())]);
+        }
     }
 }

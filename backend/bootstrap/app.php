@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\ActAsLocalUser;
+use App\Http\Middleware\SetLocale;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -16,7 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         // Single-user mode (config/app.php 'single_user').
-        $middleware->api(append: [ActAsLocalUser::class]);
+        $middleware->api(append: [ActAsLocalUser::class, SetLocale::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // API errors are always JSON, even when the client didn't send Accept: application/json.

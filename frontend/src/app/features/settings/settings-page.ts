@@ -32,7 +32,7 @@ const splitList = (v: string) => v.split(',').map((s) => s.trim()).filter(Boolea
     MatSlider, MatSliderThumb, MatButton, MatIconButton, MatIcon, MatButtonToggleGroup, MatButtonToggle, TPipe,
   ],
   template: `
-    <div class="page narrow">
+    <div class="page">
       <header class="page-head">
         <div>
           <h1>{{ 'nav.settings' | t }}</h1>
@@ -42,24 +42,31 @@ const splitList = (v: string) => v.split(',').map((s) => s.trim()).filter(Boolea
         </div>
       </header>
 
-      <section class="panel">
-        <h2>{{ 'settings.appearance' | t }}</h2>
-        <p class="muted intro">{{ 'settings.appearanceIntro' | t }}</p>
+      <section class="group">
+        <div class="about">
+          <h2>{{ 'settings.appearance' | t }}</h2>
+          <p class="muted">{{ 'settings.appearanceIntro' | t }}</p>
+        </div>
+        <div class="controls">
         <mat-button-toggle-group
           [value]="theme.mode()"
           (change)="theme.mode.set($event.value)"
           [attr.aria-label]="'settings.appearance' | t"
           hideSingleSelectionIndicator
         >
-          <mat-button-toggle value="system"><mat-icon>contrast</mat-icon> {{ 'settings.matchDevice' | t }}</mat-button-toggle>
-          <mat-button-toggle value="light"><mat-icon>light_mode</mat-icon> {{ 'settings.light' | t }}</mat-button-toggle>
-          <mat-button-toggle value="dark"><mat-icon>dark_mode</mat-icon> {{ 'settings.dark' | t }}</mat-button-toggle>
+          <mat-button-toggle value="system">{{ 'settings.matchDevice' | t }}</mat-button-toggle>
+          <mat-button-toggle value="light">{{ 'settings.light' | t }}</mat-button-toggle>
+          <mat-button-toggle value="dark">{{ 'settings.dark' | t }}</mat-button-toggle>
         </mat-button-toggle-group>
+        </div>
       </section>
 
-      <section class="panel">
-        <h2>{{ 'settings.language' | t }}</h2>
-        <p class="muted intro">{{ 'settings.languageIntro' | t }}</p>
+      <section class="group">
+        <div class="about">
+          <h2>{{ 'settings.language' | t }}</h2>
+          <p class="muted">{{ 'settings.languageIntro' | t }}</p>
+        </div>
+        <div class="controls">
         <mat-button-toggle-group
           [value]="lang()"
           (change)="setLang($event.value)"
@@ -71,11 +78,15 @@ const splitList = (v: string) => v.split(',').map((s) => s.trim()).filter(Boolea
             <mat-button-toggle [value]="l" [attr.lang]="l">{{ langNames[l].name }}</mat-button-toggle>
           }
         </mat-button-toggle-group>
+        </div>
       </section>
 
-      <section class="panel">
-        <h2>{{ 'settings.email' | t }}</h2>
-        <p class="muted intro">{{ 'settings.emailIntro' | t }}</p>
+      <section class="group">
+        <div class="about">
+          <h2>{{ 'settings.email' | t }}</h2>
+          <p class="muted">{{ 'settings.emailIntro' | t }}</p>
+        </div>
+        <div class="controls">
         <form [formGroup]="notifForm" (ngSubmit)="saveNotifications()" class="form">
           <mat-slide-toggle formControlName="email_enabled">{{ 'settings.sendEmails' | t }}</mat-slide-toggle>
 
@@ -97,11 +108,15 @@ const splitList = (v: string) => v.split(',').map((s) => s.trim()).filter(Boolea
 
           <div><button mat-flat-button type="submit" [disabled]="notifForm.pristine || savingNotif()">{{ 'settings.saveNotif' | t }}</button></div>
         </form>
+        </div>
       </section>
 
-      <section class="panel">
-        <h2>{{ 'settings.searches' | t }}</h2>
-        <p class="muted intro">{{ 'settings.searchesIntro' | t }}</p>
+      <section class="group">
+        <div class="about">
+          <h2>{{ 'settings.searches' | t }}</h2>
+          <p class="muted">{{ 'settings.searchesIntro' | t }}</p>
+        </div>
+        <div class="controls">
 
         <ul class="profiles">
           @for (p of profiles(); track p.id) {
@@ -152,22 +167,25 @@ const splitList = (v: string) => v.split(',').map((s) => s.trim()).filter(Boolea
           </mat-form-field>
           <div><button mat-stroked-button type="submit" [disabled]="profileForm.invalid">{{ 'settings.addSearchBtn' | t }}</button></div>
         </form>
+        </div>
       </section>
     </div>
   `,
   styles: `
-    .narrow { max-width: 820px; }
-    .panel + .panel { margin-top: 20px; }
-    .intro { margin: 4px 0 18px; }
-    mat-button-toggle mat-icon { font-size: 18px; width: 18px; height: 18px; vertical-align: -3px; margin-right: 4px; }
-    .form { display: flex; flex-direction: column; gap: 16px; }
-    .slider { display: flex; flex-direction: column; }
-    .slider mat-slider { width: 100%; max-width: 420px; }
-    .profiles { list-style: none; margin: 0 0 8px; padding: 0; }
-    .profiles li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--mtj-line); }
+    .group { display: grid; grid-template-columns: 320px minmax(0, 560px); gap: 20px 80px; padding: 32px 0 44px; border-top: 1px solid var(--mtj-line); }
+    .page-head + .group { border-top: 2px solid var(--mtj-ink); }
+    .about p { margin-top: 8px; }
+    .controls { min-width: 0; }
+    .form { display: flex; flex-direction: column; gap: 18px; }
+    .slider mat-slider { width: calc(100% - 16px); margin: 0; }
+    .slider b { margin-left: 6px; font: 800 1.75rem/1 var(--mtj-font-tight); }
+    .profiles { list-style: none; margin: 0 0 32px; padding: 0; }
+    .profiles li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--mtj-line); }
+    .profiles li:first-child { padding-top: 0; }
     .profile-info { flex: 1; min-width: 0; }
-    .new-profile { margin-top: 20px; }
     .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    mat-button-toggle-group { max-width: 100%; flex-wrap: wrap; }
+    @media (max-width: 960px) { .group { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 560px) { .two { grid-template-columns: 1fr; } }
   `,
 })
@@ -236,7 +254,7 @@ export class SettingsPage {
       p.locations.length ? p.locations.join(', ') : t('settings.anyCity'),
       p.experience_levels.length ? p.experience_levels.map(experienceLabel).join(', ') : t('settings.anyLevel'),
     ];
-    return parts.join(' · ');
+    return parts.join('; ');
   }
 
   protected saveNotifications(): void {

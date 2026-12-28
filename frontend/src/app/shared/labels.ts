@@ -20,24 +20,6 @@ export function enumLabel(kind: 'experience' | 'contract' | 'workMode', value: s
   return key in EN ? t(key) : value;
 }
 
-/** Stable accent colour per source, used for the stripe on job rows and in charts. */
-const SOURCE_COLORS: Record<string, string> = {
-  ReKrute: '#3346D3',
-  'Emploi.ma': '#1E7A5A',
-  'Indeed Morocco': '#C9861F',
-  LinkedIn: '#5B6B8C',
-  ANAPEC: '#B8478A',
-  'Career pages': '#2F8FB0',
-  'Bayt.com': '#6B4FB8',
-  MarocAnnonces: '#7C8A1E',
-  'Emploi-public.ma': '#A23B5B',
-  'Alwadifa-maroc.com': '#2E7D8C',
-};
-
-export function sourceColor(name: string | null | undefined): string {
-  return (name && SOURCE_COLORS[name]) || '#8A93AD';
-}
-
 export function formatSalary(min: number | null, max: number | null, currency: string | null): string | null {
   if (min == null && max == null) return null;
   const fmt = (n: number) => new Intl.NumberFormat('fr-MA').format(n);

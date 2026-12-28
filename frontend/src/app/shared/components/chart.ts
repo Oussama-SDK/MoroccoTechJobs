@@ -26,12 +26,17 @@ export class ChartView implements OnDestroy {
   private chart?: Chart;
 
   constructor() {
-    Chart.defaults.font.family = 'Schibsted Grotesk, system-ui, sans-serif';
+    Chart.defaults.font.family = 'Sofia Sans, system-ui, sans-serif';
+    Chart.defaults.font.size = 15;
     effect(() => {
       const config = this.config();
       this.chart?.destroy();
       Chart.defaults.color = cssVar('--mtj-ink-2');
       Chart.defaults.borderColor = cssVar('--mtj-line');
+      Object.assign(Chart.defaults.plugins.tooltip, {
+        backgroundColor: cssVar('--mtj-ink'), titleColor: cssVar('--mtj-ground'), bodyColor: cssVar('--mtj-ground'),
+        cornerRadius: 3, padding: 10,
+      });
       this.chart = new Chart(this.canvas().nativeElement, {
         ...config,
         options: { responsive: true, maintainAspectRatio: false, ...config.options },

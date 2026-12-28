@@ -9,9 +9,9 @@ import { enumLabel } from '../../shared/labels';
 import { MOCK_USER, MockDb, USER_SKILLS } from './mock-db';
 
 /**
- * Development-only fake backend. Answers the blueprint's REST endpoints (§9) from MockDb,
+ * Development-only fake backend, off by default since Laravel serves every page. Answers the blueprint's REST endpoints (§9) from MockDb,
  * using the same response shapes as Laravel API Resources ({ data }, { data, meta }).
- * Enabled by environment.useMockApi; production builds swap in environment.prod.ts (false).
+ * Set environment.useMockApi to true to work on the interface without Laravel.
  */
 const db = new MockDb();
 const SESSION_KEY = 'mtj.mock.session';
@@ -425,13 +425,6 @@ const routes: [string, RegExp, Handler][] = [
 
 const PUBLIC_PATHS = [/^\/sanctum\//, /^\/auth\/(login|register|me)$/];
 
-/**
- * Endpoints the Laravel API already implements (backend/routes/api.php). These go to the real
- * backend even in mock mode; add a pattern here as each backend slice is built. When the list
- * covers everything, set useMockApi to false and delete the mock.
- */
-const SERVED_BY_LARAVEL = [/^\/jobs(\/|$)/, /^\/saved-jobs(\/|$)/];
-
 export const mockApiInterceptor: HttpInterceptorFn = (req, next) => {
   if (!environment.useMockApi) return next(req);
 
@@ -440,8 +433,6 @@ export const mockApiInterceptor: HttpInterceptorFn = (req, next) => {
   if (url.startsWith(environment.apiUrl)) path = url.slice(environment.apiUrl.length);
   else if (url.startsWith('/sanctum/')) path = url;
   else return next(req);
-
-  if (SERVED_BY_LARAVEL.some((re) => re.test(path))) return next(req);
 
   return respond(req, path);
 };
@@ -475,5 +466,5 @@ function respond(req: HttpRequest<unknown>, path: string): Observable<HttpRespon
   );
 }
 
-/** Exposed for the "Demo data" indicator in the toolbar. */
+/** Shows the demo hint on the login page. */
 export const isMockApi = () => environment.useMockApi;

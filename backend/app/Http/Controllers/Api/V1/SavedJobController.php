@@ -17,10 +17,8 @@ class SavedJobController extends Controller
     public function index(Request $request): AnonymousResourceCollection
     {
         $jobs = $request->user()->savedJobs()
-            ->with(['company', 'skills', 'sources'])
+            ->withUserData($request->user())
             ->paginate(15);
-
-        $jobs->getCollection()->each(fn (Job $job) => $job->setAttribute('is_saved', true));
 
         return JobResource::collection($jobs);
     }

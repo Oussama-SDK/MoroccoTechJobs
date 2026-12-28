@@ -3,9 +3,9 @@
 How the project has been built so far, step by step, with the decisions behind it and the problems encountered.
 Source specification: [`MoroccoTechJobs_Technical_Blueprint.md`](MoroccoTechJobs_Technical_Blueprint.md).
 
-> **Status (2026-11-20):** Phase 1 (scaffolding) and Phase 2 (the complete Angular frontend) are done.
-> The frontend currently runs on a **development mock API**. The Laravel backend (schema, endpoints,
-> collection, matching) is **not built yet**.
+> **Status (2026-12-28):** every page runs on the Laravel API and its database, with fictional demo jobs.
+> Collecting real offers, sending emails and sign-in are **not built yet**. Sections are in date order, so the
+> older ones describe the mock API that was used before.
 
 ---
 
@@ -505,3 +505,38 @@ PHP arrow functions (`fn`) capture variables *by value*, so a `$skills[$name] ??
 **Verification:** `php artisan test` passes 10 tests. curl confirmed search, filters, detail, 404, 422 and save/unsave.
 In the browser, `/jobs`, `/jobs/3` and the dashboard load from `127.0.0.1:8000` (seen in the network panel)
 with no console errors. `ng build` passes.
+
+---
+
+## Every page on the Laravel API (2026-12-28)
+
+Applications, analytics, sources, CV matching, notifications, settings and saved searches now read and write
+the database. `useMockApi` is `false`; setting it to `true` runs the interface alone on in-memory data
+(the `SERVED_BY_LARAVEL` list is gone).
+
+| Area | Files |
+|---|---|
+| Tables (blueprint §7.9–7.15) | `2026_12_28_000001_create_user_activity_tables.php` |
+| CV matching | `app/Services/Matching/` (`CvReader`, `SkillExtractor`, `MatchingService`), `config/matching.php` |
+| Analytics | `app/Services/Analytics/MarketAnalytics.php` |
+| Link safety | `app/Support/PublicUrl.php`, used by `SourceRequest` |
+| French messages | `lang/fr.json`, `SetLocale` middleware, `Accept-Language` sent by `api.interceptor.ts` |
+| Demo data | `database/seeders/DemoActivitySeeder.php` |
+| Tests | `ActivityApiTest`, `SourceApiTest`, `MatchingApiTest`, `AnalyticsApiTest` |
+
+**Decisions:**
+- **Differences from the blueprint:** skills belong to a CV (`cv_skills`) instead of `user_skills`, so a new CV starts
+  clean. `job_matches` keeps only the latest score per job. The text of a CV is not stored: only its skills are,
+  and the PDF stays in `storage/app/private/cvs` (ignored by Git).
+- **Skills are found by name**, whole words only, among the skills the jobs ask for. Other spellings are in
+  `config/matching.php`. A scanned CV has no text and gets a clear error.
+- **"Collect now" doesn't invent results.** There is no collector yet, so it answers 422 and says so.
+- **Notification texts are built when read** from a type and its data, so they follow the interface language.
+- **Another user's data is a 404:** every query starts from `$request->user()`.
+- **The future collector must check links again** after resolving the host name: a public name can point to a private address.
+
+**Still fictional or not built:** job offers, collection history, demo notifications, email sending (the preferences are
+only stored), sign-in. The "Demo data" label is controlled by `demoData` in `environment.ts`.
+
+**Existing database:** `php artisan migrate`, then `php artisan db:seed --class=DemoActivitySeeder`. It keeps what is
+already there. `migrate:fresh --seed` also refreshes the dates of the demo jobs, but erases everything first.

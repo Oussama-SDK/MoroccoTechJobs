@@ -1,6 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { MatButton } from '@angular/material/button';
-import { MatIcon } from '@angular/material/icon';
 import { MatProgressBar } from '@angular/material/progress-bar';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { RouterLink } from '@angular/router';
@@ -10,7 +9,7 @@ import { AiService } from '../../core/services/ai.service';
 import { JobsService } from '../../core/services/jobs.service';
 import { EmptyState } from '../../shared/components/empty-state';
 import { JobRow } from '../../shared/components/job-row';
-import { MatchStar } from '../../shared/components/match-star';
+import { MatchScore } from '../../shared/components/match-score';
 import { Cv, Job, JobMatch } from '../../shared/models';
 import { t, tn } from '../../core/i18n/i18n';
 import { RelativeTimePipe } from '../../shared/pipes/relative-time.pipe';
@@ -20,7 +19,7 @@ const MAX_BYTES = 5 * 1024 * 1024;
 
 @Component({
   selector: 'app-ai-matching-page',
-  imports: [RouterLink, MatButton, MatIcon, MatProgressBar, JobRow, MatchStar, EmptyState, RelativeTimePipe, TPipe],
+  imports: [RouterLink, MatButton, MatProgressBar, JobRow, MatchScore, EmptyState, RelativeTimePipe, TPipe],
   template: `
     <div class="page">
       <header class="page-head">
@@ -31,7 +30,7 @@ const MAX_BYTES = 5 * 1024 * 1024;
       </header>
 
       <div class="grid">
-        <section class="panel">
+        <section>
           <h2>{{ 'ai.yourCv' | t }}</h2>
           <label
             class="drop"
@@ -40,8 +39,7 @@ const MAX_BYTES = 5 * 1024 * 1024;
             (dragleave)="dragOver.set(false)"
             (drop)="onDrop($event)"
           >
-            <input type="file" accept="application/pdf" (change)="onPick($event)" hidden />
-            <mat-icon aria-hidden="true">upload_file</mat-icon>
+            <input type="file" class="sr-only" accept="application/pdf" (change)="onPick($event)" />
             <span><b>{{ 'ai.choose' | t }}</b> {{ 'ai.orDrop' | t }}</span>
             <span class="subtle">{{ 'ai.limit' | t }}</span>
           </label>
@@ -50,104 +48,101 @@ const MAX_BYTES = 5 * 1024 * 1024;
 
           <ul class="cvs">
             @for (cv of cvs(); track cv.id) {
-              <li [class.active]="cv.is_active">
-                <div class="cv-head">
-                  <mat-icon aria-hidden="true">description</mat-icon>
-                  <div>
-                    <b>{{ cv.original_filename }}</b>
-                    <p class="subtle">{{ 'ai.uploaded' | t: { when: (cv.created_at | relativeTime) } }}{{ cv.is_active ? ('ai.inUse' | t) : '' }}</p>
-                  </div>
-                </div>
+              <li>
+                <b class="file">{{ cv.original_filename }}</b>
+                <p class="subtle">{{ 'ai.uploaded' | t: { when: (cv.created_at | relativeTime) } }}{{ cv.is_active ? ('ai.inUse' | t) : '' }}</p>
                 @if (cv.analyzed) {
-                  <div class="stack">@for (s of cv.skills; track s) { <span class="skill">{{ s }}</span> }</div>
+                  <p class="cv-skills">{{ cv.skills.join(', ') }}</p>
                 } @else {
-                  <button mat-stroked-button type="button" (click)="analyze(cv)" [disabled]="analyzingId() === cv.id">
-                    <mat-icon>auto_awesome</mat-icon> {{ 'ai.extract' | t }}
-                  </button>
+                  <button mat-flat-button type="button" (click)="analyze(cv)" [disabled]="analyzingId() === cv.id">{{ 'ai.extract' | t }}</button>
+                  @if (analyzingId() === cv.id) { <mat-progress-bar mode="indeterminate" /> }
                 }
               </li>
             }
           </ul>
         </section>
 
-        <section class="panel recs">
-          <div class="panel-head">
+        <section>
+          <div class="section-head">
             <h2>{{ 'ai.recommended' | t }}</h2>
-            <a routerLink="/jobs" [queryParams]="{ sort: 'match_score', direction: 'desc' }" class="subtle">{{ 'ai.allByMatch' | t }}</a>
+            <a routerLink="/jobs" [queryParams]="{ sort: 'match_score', direction: 'desc' }">{{ 'ai.allByMatch' | t }}</a>
           </div>
           @if (loading()) { <mat-progress-bar mode="indeterminate" /> }
           @for (job of recommendations(); track job.id) {
             <app-job-row [job]="job" [compact]="true" (toggleSave)="toggleSave($event)" />
           } @empty {
-            @if (!loading()) {
-              <app-empty-state icon="auto_awesome" [title]="'ai.emptyTitle' | t" [message]="'ai.emptyMsg' | t" />
-            }
+            @if (!loading()) { <app-empty-state [title]="'ai.emptyTitle' | t" [message]="'ai.emptyMsg' | t" /> }
           }
         </section>
       </div>
 
-      <section class="panel history">
-        <h2>{{ 'ai.history' | t }}</h2>
+      <section class="history">
+        <div class="section-head"><h2>{{ 'ai.history' | t }}</h2></div>
         @if (matches().length) {
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">{{ 'ai.col.score' | t }}</th>
-                <th scope="col">{{ 'ai.col.job' | t }}</th>
-                <th scope="col">{{ 'ai.col.matched' | t }}</th>
-                <th scope="col">{{ 'ai.col.missing' | t }}</th>
-                <th scope="col">{{ 'ai.col.when' | t }}</th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (m of matches(); track m.id) {
-                <tr>
-                  <td><app-match-star [score]="m.score" [size]="34" /></td>
-                  <td><a [routerLink]="['/jobs', m.job.id]">{{ m.job.title }}</a><p class="subtle">{{ m.job.company?.name }}</p></td>
-                  <td><div class="stack">@for (s of m.matched_skills; track s) { <span class="skill">{{ s }}</span> }</div></td>
-                  <td><div class="stack">@for (s of m.missing_skills; track s) { <span class="skill skill-missing">{{ s }}</span> } @empty { <span class="subtle">{{ 'common.none' | t }}</span> }</div></td>
-                  <td class="subtle nowrap">{{ m.created_at | relativeTime }}</td>
-                </tr>
-              }
-            </tbody>
-          </table>
           @if (topGaps().length) {
             <p class="gaps">
               {{ 'ai.gapsBefore' | t }} <b>{{ topGaps().join(', ') }}</b>. {{ 'ai.gapsAfter' | t }}
             </p>
           }
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">{{ 'ai.col.score' | t }}</th>
+                  <th scope="col">{{ 'ai.col.job' | t }}</th>
+                  <th scope="col">{{ 'ai.col.matched' | t }}</th>
+                  <th scope="col">{{ 'ai.col.missing' | t }}</th>
+                  <th scope="col">{{ 'ai.col.when' | t }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (m of matches(); track m.id) {
+                  <tr>
+                    <td><app-match-score [score]="m.score" /></td>
+                    <td class="job"><a [routerLink]="['/jobs', m.job.id]">{{ m.job.title }}</a><p class="muted">{{ m.job.company?.name }}</p></td>
+                    <td>{{ m.matched_skills.join(', ') || ('common.none' | t) }}</td>
+                    <td class="missing">{{ m.missing_skills.join(', ') || ('common.none' | t) }}</td>
+                    <td class="nowrap muted">{{ m.created_at | relativeTime }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
         } @else {
-          <p class="muted">{{ 'ai.historyEmpty' | t }}</p>
+          <p class="muted gaps">{{ 'ai.historyEmpty' | t }}</p>
         }
       </section>
     </div>
   `,
   styles: `
-    .grid { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 20px; align-items: start; }
+    .grid { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 48px 64px; align-items: start; }
     .drop {
-      display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center;
-      margin: 14px 0; padding: 24px 16px;
-      border: 1.5px dashed var(--mtj-ink-3); border-radius: var(--mtj-radius-m);
+      display: flex; flex-direction: column; gap: 6px;
+      margin: 14px 0; padding: 40px 18px 16px;
+      border: 2px dashed var(--mtj-edge); border-radius: var(--mtj-radius);
       cursor: pointer;
     }
-    .drop:hover, .drop.over { border-color: var(--mtj-majorelle); background: var(--mtj-majorelle-soft); }
-    .drop mat-icon { width: 32px; height: 32px; font-size: 32px; color: var(--mtj-majorelle); }
-    .error { color: var(--mtj-danger); margin: 8px 0; }
-    .cvs { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
-    .cvs li { padding: 12px; border: 1px solid var(--mtj-line); border-radius: var(--mtj-radius-s); display: flex; flex-direction: column; gap: 10px; }
-    .cvs li.active { border-color: var(--mtj-majorelle); }
-    .cv-head { display: flex; gap: 10px; align-items: flex-start; }
-    .cv-head mat-icon { color: var(--mtj-ink-3); }
-    .recs { padding: 20px 0 0; overflow: hidden; }
-    .recs .panel-head { padding: 0 20px; }
-    .history { margin-top: 20px; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.9rem; }
-    th { text-align: left; font-weight: 600; color: var(--mtj-ink-2); padding: 8px; border-bottom: 1px solid var(--mtj-line); }
-    td { padding: 10px 8px; border-bottom: 1px solid var(--mtj-line); vertical-align: middle; }
-    td a { font-weight: 600; color: var(--mtj-ink); }
+    .drop b { text-decoration: underline; text-underline-offset: 3px; }
+    .drop:hover { border-color: var(--mtj-ink); background: var(--mtj-field); }
+    .drop.over { border: 2px solid var(--mtj-focus); background: var(--mtj-field); }
+    .drop:focus-within { outline: 3px solid var(--mtj-focus); outline-offset: 2px; }
+    .error { color: var(--mtj-danger); font-weight: 600; margin: 8px 0; }
+    .cvs { list-style: none; padding: 0; margin: 0; }
+    .cvs li { padding: 14px 0; border-top: 1px solid var(--mtj-line); }
+    .file { overflow-wrap: anywhere; }
+    .cv-skills { margin-top: 6px; }
+    .cvs button { margin-top: 10px; }
+    .history { margin-top: 64px; }
+    .table-wrap { overflow-x: auto; }
+    .job { min-width: 220px; }
+    .job a { font-weight: 700; text-decoration: none; }
+    .job a:hover { text-decoration: underline; }
+    td { min-width: 120px; }
+    td:first-child { min-width: 56px; }
+    .missing { color: var(--mtj-warning); }
     .nowrap { white-space: nowrap; }
-    .gaps { margin-top: 14px; }
-    @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }
+    .gaps { margin: 16px 0; max-width: 72ch; }
+    @media (max-width: 1000px) { .grid { grid-template-columns: minmax(0, 1fr); } }
   `,
 })
 export class AiMatchingPage {

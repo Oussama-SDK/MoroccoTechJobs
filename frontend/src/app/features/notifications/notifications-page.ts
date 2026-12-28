@@ -1,6 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { MatButton } from '@angular/material/button';
-import { MatIcon } from '@angular/material/icon';
 import { MatProgressBar } from '@angular/material/progress-bar';
 import { RouterLink } from '@angular/router';
 import { NotificationsService } from '../../core/services/notifications.service';
@@ -10,18 +9,11 @@ import { tn } from '../../core/i18n/i18n';
 import { RelativeTimePipe } from '../../shared/pipes/relative-time.pipe';
 import { TPipe } from '../../shared/pipes/t.pipe';
 
-const ICONS: Record<AppNotification['type'], string> = {
-  new_match: 'auto_awesome',
-  daily_summary: 'summarize',
-  collection_failed: 'sync_problem',
-  application_reminder: 'event',
-};
-
 @Component({
   selector: 'app-notifications-page',
-  imports: [RouterLink, MatButton, MatIcon, MatProgressBar, EmptyState, RelativeTimePipe, TPipe],
+  imports: [RouterLink, MatButton, MatProgressBar, EmptyState, RelativeTimePipe, TPipe],
   template: `
-    <div class="page narrow">
+    <div class="page">
       <header class="page-head">
         <div>
           <h1>{{ 'nav.notifications' | t }}</h1>
@@ -32,16 +24,15 @@ const ICONS: Record<AppNotification['type'], string> = {
 
       @if (loading()) { <mat-progress-bar mode="indeterminate" /> }
 
-      <section class="panel list">
+      <section class="list">
         @for (n of service.items(); track n.id) {
-          <article class="item" [class.unread]="!n.read_at">
-            <mat-icon aria-hidden="true" [class]="n.type">{{ icons[n.type] }}</mat-icon>
+          <article class="item" [class.unread]="!n.read_at" [class.failed]="n.type === 'collection_failed'">
+            <p class="when">{{ n.created_at | relativeTime }}</p>
             <div class="body">
               <h3>
                 @if (n.job_id) { <a [routerLink]="['/jobs', n.job_id]" (click)="read(n)">{{ n.title }}</a> } @else { {{ n.title }} }
               </h3>
               <p class="muted">{{ n.message }}</p>
-              <p class="subtle">{{ n.created_at | relativeTime }}</p>
             </div>
             @if (!n.read_at) {
               <button mat-button type="button" (click)="read(n)">{{ 'notif.markRead' | t }}</button>
@@ -49,7 +40,7 @@ const ICONS: Record<AppNotification['type'], string> = {
           </article>
         } @empty {
           @if (!loading()) {
-            <app-empty-state icon="notifications_off" [title]="'notif.emptyTitle' | t" [message]="'notif.emptyMsg' | t" />
+            <app-empty-state [title]="'notif.emptyTitle' | t" [message]="'notif.emptyMsg' | t" />
           }
         }
       </section>
@@ -57,23 +48,27 @@ const ICONS: Record<AppNotification['type'], string> = {
     </div>
   `,
   styles: `
-    .narrow { max-width: 820px; }
-    .list { padding: 0; overflow: hidden; }
-    .item { display: flex; gap: 14px; align-items: flex-start; padding: 16px 20px; border-bottom: 1px solid var(--mtj-line); }
-    .item:last-child { border-bottom: 0; }
-    .item.unread { background: color-mix(in srgb, var(--mtj-majorelle-soft) 55%, var(--mtj-surface)); }
-    .item.unread h3 { font-weight: 750; }
-    .body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-    h3 a { color: var(--mtj-ink); }
-    mat-icon { margin-top: 2px; color: var(--mtj-majorelle); }
-    mat-icon.new_match { color: var(--mtj-saffron-ink); }
-    mat-icon.collection_failed { color: var(--mtj-danger); }
-    .footer { margin-top: 10px; }
+    .list { border-top: 2px solid var(--mtj-ink); }
+    .item { display: grid; grid-template-columns: 148px minmax(0, 1fr) auto; gap: 4px 20px; align-items: start; padding: 16px 0; border-bottom: 1px solid var(--mtj-line); }
+    .when { color: var(--mtj-ink-3); }
+    /* Read items step back; unread ones keep full ink and a bar in the margin. */
+    .item h3 { font-size: 1.1875rem; font-weight: 500; color: var(--mtj-ink-2); }
+    .item .body p { max-width: 72ch; }
+    .item.unread { border-left: 5px solid var(--mtj-ink); padding-left: 13px; grid-template-columns: 130px minmax(0, 1fr) auto; }
+    .item.unread h3 { font-weight: 750; color: var(--mtj-ink); }
+    .item.failed h3 { color: var(--mtj-danger); }
+    .item.failed.unread { border-left-color: var(--mtj-danger); }
+    h3 a { text-decoration: none; }
+    h3 a:hover { text-decoration: underline; }
+    .footer { margin-top: 12px; }
+    @media (max-width: 720px) {
+      .item, .item.unread { grid-template-columns: minmax(0, 1fr); }
+      .item button { justify-self: start; margin-left: -12px; }
+    }
   `,
 })
 export class NotificationsPage {
   protected readonly service = inject(NotificationsService);
-  protected readonly icons = ICONS;
   protected readonly loading = signal(true);
   protected readonly unread = computed(() => this.service.unreadCount());
   protected readonly unreadText = computed(() => tn('notif.unread', this.unread()));

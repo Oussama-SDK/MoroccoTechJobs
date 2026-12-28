@@ -22,6 +22,6 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Local user', 'password' => Str::random(40)],
         );
 
-        $this->call(DemoJobsSeeder::class);
+        $this->call([DemoJobsSeeder::class, DemoActivitySeeder::class]);
     }
 }

@@ -3,10 +3,10 @@
 A personal web app for searching IT jobs in Morocco, saving the interesting ones and tracking applications.
 The back end is a **Laravel 12** REST API and the front end is an **Angular 21** app, in French and English.
 
-![Dashboard in French, dark mode](docs/screenshots/dashboard.png)
+![Dashboard: jobs by city, newest jobs and applications](docs/screenshots/dashboard.png)
 
-> **Work in progress.** Job search and saved jobs run on the Laravel API. The other pages use simulated data
-> for now. All job offers are fictional demo data: the app doesn't collect real offers yet.
+> **Work in progress.** Every page reads and writes through the Laravel API. The job offers, the collection history
+> and the first notifications are fictional demo data: the app doesn't collect real offers or send emails yet.
 
 ## Features
 
@@ -15,22 +15,32 @@ The back end is a **Laravel 12** REST API and the front end is an **Angular 21**
 | Job search with filters, sorting and pagination | ✅ Laravel API |
 | Job details and saved jobs | ✅ Laravel API |
 | French / English interface, light and dark mode | ✅ Done |
-| Application tracking on a Kanban board | 🟡 Interface done, simulated data |
-| Market analytics | 🟡 Interface done, simulated data |
-| CV matching with an explainable score | 🟡 Interface done, simulated data |
-| Job sources, notifications and saved searches | 🟡 Interface done, simulated data |
-| Collecting real offers, removing duplicates | ⬜ Planned |
+| Application tracking on a Kanban board | ✅ Laravel API |
+| Market analytics | ✅ Laravel API |
+| CV matching (PDF) with an explainable score | ✅ Laravel API |
+| Managing job sources and saved searches | ✅ Laravel API |
+| In-app notifications and preferences | 🟡 Laravel API, with demo notifications |
+| Collecting real offers, removing duplicates, sending emails | ⬜ Planned |
 | Sign-in | ⬜ Planned (single-user mode for now) |
 
-| Job search | Market analytics |
-|---|---|
-| ![Job search](docs/screenshots/job-search.png) | ![Market analytics](docs/screenshots/market.png) |
+| Job search | Job page | Market, dark mode |
+|---|---|---|
+| ![Job search](docs/screenshots/job-search.png) | ![Job page](docs/screenshots/job-page.png) | ![Market analytics](docs/screenshots/market.png) |
+
+## Design
+
+Colour means place. Each Moroccan city paints its *petits taxis* its own colour, so each city has one here too:
+Casablanca is red, Rabat is blue. The interface itself stays in ink on white. On a job, a solid city plate means
+you go there, and a hollow one means the job is remote. The colours are in
+[`city.ts`](frontend/src/app/shared/city.ts) and the rest of the theme is in [`styles.scss`](frontend/src/styles.scss).
 
 ## Technical highlights
 
 - **Accent-insensitive search:** `developpeur` finds "Développeur". Every word must match the title, company, category or a skill.
 - **Layered API:** form requests validate, thin controllers delegate to a service, and API resources shape the JSON.
-- **Gradual migration from mock to API:** an Angular interceptor simulates the endpoints that Laravel doesn't serve yet.
+- **Explainable CV matching:** the same CV and job always give the same score, with its breakdown and missing skills. No AI service receives the CV. Weights and preferences are in [`config/matching.php`](backend/config/matching.php).
+- **Protection against SSRF:** links added as job sources can't point to a private network, even written as `http://2130706433`.
+- **Interface without a back end:** set `useMockApi: true` in `environment.ts` to work on the front end alone.
 - **Filters in the URL:** any search can be bookmarked or shared.
 - **Optimistic updates:** saving a job or moving a card is instant, and undone if the server refuses.
 - **Type-checked translations:** a missing French string fails the build.
@@ -59,6 +69,8 @@ The back end is a **Laravel 12** REST API and the front end is an **Angular 21**
 
 On the first run, it installs the dependencies, creates `.env`, and creates the database with demo data.
 Then it starts both servers and opens <http://localhost:4200>.
+
+After getting a new version of the code, run `.\start.bat -Migrate` once to update the database. Your data is kept.
 
 ### Manual setup
 
@@ -108,12 +120,32 @@ All endpoints are under `/api/v1`.
 | GET | `/jobs` | Search jobs |
 | GET | `/jobs/{id}` | Job details |
 | GET | `/jobs/latest` | Newest jobs |
-| GET | `/jobs/featured` | Recommended jobs (the newest ones for now) |
+| GET | `/jobs/featured` | Best matches for your CV, or the newest jobs without a CV |
 | GET | `/jobs/skills` | Skills with their number of jobs |
 | GET | `/jobs/filters` | Filter options with their number of jobs |
 | GET | `/saved-jobs` | List saved jobs |
 | POST | `/saved-jobs/{id}` | Save a job |
 | DELETE | `/saved-jobs/{id}` | Remove a saved job |
+| GET, POST | `/applications` | List or add applications |
+| GET, PATCH, DELETE | `/applications/{id}` | Read, change or delete an application |
+| GET | `/analytics/overview` | Main figures |
+| GET | `/analytics/jobs-by-city`, `-category`, `-experience`, `-work-mode`, `-source` | Jobs per value |
+| GET | `/analytics/jobs-over-time`, `/top-skills`, `/top-companies` | Trends and rankings |
+| GET | `/ai/cv` | List CVs |
+| POST | `/ai/cv/upload`, `/ai/cv/{id}/analyze` | Upload a PDF, then extract its skills and score every job |
+| POST | `/ai/match/{jobId}` | Score one job |
+| GET | `/ai/recommendations`, `/ai/matches` | Best jobs, latest scores |
+| GET, POST | `/sources` | List or add job sites |
+| GET, PATCH, DELETE | `/sources/{id}` | Read, change or delete a site |
+| GET | `/sources/{id}/runs`, `/collection-runs` | Collection history |
+| POST | `/sources/{id}/collect` | Not built yet: answers 422 with an explanation |
+| GET | `/notifications` | List notifications |
+| PATCH, POST | `/notifications/{id}/read`, `/notifications/read-all` | Mark as read |
+| GET, PATCH | `/notification-settings` | Preferences |
+| GET, POST | `/search-profiles` | List or add saved searches |
+| PATCH, DELETE | `/search-profiles/{id}` | Change or delete a saved search |
+
+Send `Accept-Language: fr` to get messages in French.
 
 `GET /jobs` accepts `keyword`, `city`, `experience`, `contract`, `work_mode`, `source`, `skill`, `sort`, `direction`,
 `page` and `per_page`. For example:
@@ -127,7 +159,7 @@ GET /api/v1/jobs?keyword=laravel&city=Rabat&experience=junior&sort=published_at&
 ```text
 ├── backend/                 Laravel API
 │   ├── app/Http/            Controllers, requests, resources, middleware
-│   ├── app/Services/Jobs/   Search logic
+│   ├── app/Services/        Search, CV matching, analytics
 │   ├── database/            Migrations, factories, demo data
 │   └── tests/Feature/       API tests
 ├── frontend/src/app/        Angular app
@@ -147,6 +179,6 @@ GET /api/v1/jobs?keyword=laravel&city=Rabat&experience=junior&sort=published_at&
 
 1. Collect real offers, starting with a public RSS feed
 2. Detect duplicates across sites
-3. Move applications, analytics and CV matching to the API
+3. Create notifications from real events and send emails
 4. Add sign-in with Laravel Sanctum
 5. Move to PostgreSQL, then add Docker and GitHub Actions

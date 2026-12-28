@@ -5,7 +5,6 @@ import { MatButton } from '@angular/material/button';
 import { MatCheckbox } from '@angular/material/checkbox';
 import { MAT_DIALOG_DATA, MatDialogActions, MatDialogClose, MatDialogContent, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
 import { MatError, MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
-import { MatIcon } from '@angular/material/icon';
 import { MatInput } from '@angular/material/input';
 import { MatProgressBar } from '@angular/material/progress-bar';
 import { MatRadioButton, MatRadioGroup } from '@angular/material/radio';
@@ -47,7 +46,7 @@ const METHODS: { value: CollectionMethod; title: TKey; help: TKey }[] = [
   imports: [
     ReactiveFormsModule, MatDialogTitle, MatDialogContent, MatDialogActions, MatDialogClose,
     MatFormField, MatLabel, MatHint, MatError, MatInput, MatSelect, MatOption, MatRadioGroup, MatRadioButton,
-    MatCheckbox, MatSlideToggle, MatButton, MatIcon, MatProgressBar, TPipe,
+    MatCheckbox, MatSlideToggle, MatButton, MatProgressBar, TPipe,
   ],
   template: `
     <h2 mat-dialog-title>{{ isNew ? ('srcDialog.addTitle' | t) : ('srcDialog.editTitle' | t: { name: data.source!.name }) }}</h2>
@@ -56,8 +55,7 @@ const METHODS: { value: CollectionMethod; title: TKey; help: TKey }[] = [
       <form [formGroup]="form" class="form" (ngSubmit)="save()" id="source-form">
         @if (builtIn) {
           <p class="builtin-note">
-            <mat-icon aria-hidden="true">info</mat-icon>
-            <span>{{ 'srcDialog.builtIn' | t: { name: data.source!.name } }}</span>
+            {{ 'srcDialog.builtIn' | t: { name: data.source!.name } }}
           </p>
         } @else {
           <mat-form-field>
@@ -141,7 +139,7 @@ const METHODS: { value: CollectionMethod; title: TKey; help: TKey }[] = [
         <button mat-flat-button type="button" class="danger" (click)="remove()" [disabled]="busy()">{{ 'srcDialog.deleteSite' | t }}</button>
       } @else {
         @if (data.source) {
-          <button mat-button type="button" class="danger-text" (click)="confirmDelete.set(true)"><mat-icon>delete</mat-icon> {{ 'common.delete' | t }}</button>
+          <button mat-button type="button" class="danger-text" (click)="confirmDelete.set(true)">{{ 'common.delete' | t }}</button>
         }
         <span class="spacer"></span>
         <button mat-button type="button" mat-dialog-close>{{ 'common.cancel' | t }}</button>
@@ -160,16 +158,11 @@ const METHODS: { value: CollectionMethod; title: TKey; help: TKey }[] = [
     .interval { flex: 1; min-width: 200px; }
     .preview { word-break: break-all; margin-top: -4px; }
     .terms { margin-top: 2px; }
-    .error { color: var(--mtj-danger); font-size: 0.875rem; }
+    .error { color: var(--mtj-danger); font-weight: 600; }
     .spacer { flex: 1; }
     .confirm { margin-right: auto; font-weight: 600; display: flex; flex-direction: column; }
     .confirm .subtle { font-weight: 400; }
-    .builtin-note {
-      display: flex; gap: 10px; align-items: flex-start; margin: 0;
-      padding: 10px 12px; border-radius: var(--mtj-radius-s);
-      background: var(--mtj-majorelle-soft); color: var(--mtj-ink); font-size: 0.9rem;
-    }
-    .builtin-note mat-icon { flex: none; color: var(--mtj-majorelle); font-size: 20px; width: 20px; height: 20px; }
+    .builtin-note { padding: 12px 14px; background: var(--mtj-field); }
     .danger-text { color: var(--mtj-danger); }
     .danger { --mat-button-filled-container-color: var(--mtj-danger); }
   `,

@@ -9,7 +9,6 @@ import { MatTooltip } from '@angular/material/tooltip';
 import { forkJoin } from 'rxjs';
 import { apiErrorMessage } from '../../core/interceptors/error.interceptor';
 import { SourcesService } from '../../core/services/sources.service';
-import { sourceColor } from '../../shared/labels';
 import { CollectionRun, ConnectorType, Source } from '../../shared/models';
 import { TKey } from '../../core/i18n/en';
 import { t } from '../../core/i18n/i18n';
@@ -41,14 +40,14 @@ const CONNECTOR_INFO: Record<ConnectorType, { label: TKey; help: TKey }> = {
             }
           </p>
         </div>
-        <button mat-flat-button type="button" (click)="openDialog()"><mat-icon>add</mat-icon> {{ 'sources.add' | t }}</button>
+        <button mat-flat-button type="button" (click)="openDialog()">{{ 'sources.add' | t }}</button>
       </header>
 
       @if (loading()) { <mat-progress-bar mode="indeterminate" /> }
 
-      <section class="panel sources" [attr.aria-label]="'sources.listLabel' | t">
+      <section class="sources" [attr.aria-label]="'sources.listLabel' | t">
         @for (s of sources(); track s.id) {
-          <div class="source" [class.off]="!s.is_enabled" [style.--stripe]="color(s.name)">
+          <div class="source" [class.off]="!s.is_enabled">
             <mat-slide-toggle
               [checked]="s.is_enabled"
               (change)="toggle(s, $event.checked)"
@@ -57,25 +56,27 @@ const CONNECTOR_INFO: Record<ConnectorType, { label: TKey; help: TKey }> = {
             <div class="info">
               <h3>
                 {{ s.name }}
-                @if (s.is_custom) { <span class="tag">{{ 'sources.custom' | t }}</span> }
+                @if (s.is_custom) { <span class="custom">{{ 'sources.custom' | t }}</span> }
               </h3>
               <p class="subtle">
-                <span [matTooltip]="connector[s.connector_type].help | t">{{ connector[s.connector_type].label | t }}</span>
+                <span class="how" [matTooltip]="connector[s.connector_type].help | t">{{ connector[s.connector_type].label | t }}</span>
                 @if (s.connector_type !== 'EXTERNAL') {
-                  · {{ interval(s.collection_interval) }}
-                  · @if (s.last_collected_at) { {{ 'sources.lastRun' | t: { when: (s.last_collected_at | relativeTime) } }} }
+                  <span>{{ interval(s.collection_interval) }}</span>
+                  <span>
+                    @if (s.last_collected_at) { {{ 'sources.lastRun' | t: { when: (s.last_collected_at | relativeTime) } }} }
                     @else { {{ 'sources.notYet' | t }} }
+                  </span>
                 } @else {
-                  · <a [href]="searchExample(s)" target="_blank" rel="noopener noreferrer nofollow">{{ 'sources.trySearch' | t }}</a>
+                  <a [href]="searchExample(s)" target="_blank" rel="noopener noreferrer nofollow">{{ 'sources.trySearch' | t }}</a>
                 }
               </p>
             </div>
             <span class="count">
-              @if (s.connector_type !== 'EXTERNAL') { <span class="num">{{ s.jobs_count }}</span>&nbsp;<span class="subtle">{{ 'sources.jobs' | t }}</span> }
+              @if (s.connector_type !== 'EXTERNAL') { <span class="figure">{{ s.jobs_count }}</span> <span class="subtle">{{ 'sources.jobs' | t }}</span> }
             </span>
             @if (s.connector_type !== 'EXTERNAL') {
               <button mat-stroked-button type="button" (click)="collect(s)" [disabled]="!s.is_enabled || collectingId() === s.id">
-                <mat-icon>sync</mat-icon> {{ (collectingId() === s.id ? 'sources.collectingNow' : 'sources.collectNow') | t }}
+                {{ (collectingId() === s.id ? 'sources.collectingNow' : 'sources.collectNow') | t }}
               </button>
             } @else {
               <span></span>
@@ -87,13 +88,13 @@ const CONNECTOR_INFO: Record<ConnectorType, { label: TKey; help: TKey }> = {
         }
       </section>
 
-      <section class="panel runs">
-        <div class="panel-head">
+      <section class="runs">
+        <div class="section-head">
           <h2>{{ 'sources.history' | t }}</h2>
           <span class="subtle">{{ 'sources.latest' | t }}</span>
         </div>
         <div class="table-wrap">
-          <table>
+          <table class="data-table">
             <thead>
               <tr>
                 <th scope="col">{{ 'sources.col.source' | t }}</th>
@@ -107,8 +108,8 @@ const CONNECTOR_INFO: Record<ConnectorType, { label: TKey; help: TKey }> = {
             <tbody>
               @for (r of runs(); track r.id) {
                 <tr>
-                  <td>{{ r.source_name }}</td>
-                  <td class="subtle">{{ r.started_at | relativeTime }}</td>
+                  <td><b>{{ r.source_name }}</b></td>
+                  <td class="muted">{{ r.started_at | relativeTime }}</td>
                   <td>
                     <span [class]="'status ' + r.status">{{ statusLabel(r) }}</span>
                     @if (r.error_message) { <p class="err">{{ r.error_message }}</p> }
@@ -127,32 +128,30 @@ const CONNECTOR_INFO: Record<ConnectorType, { label: TKey; help: TKey }> = {
     </div>
   `,
   styles: `
-    .sources { padding: 0; overflow: hidden; }
+    .sources { border-top: 2px solid var(--mtj-ink); }
     .source {
-      display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto auto; gap: 16px; align-items: center;
-      padding: 14px 16px 14px 20px; border-bottom: 1px solid var(--mtj-line);
-      border-left: 4px solid var(--stripe);
+      display: grid; grid-template-columns: auto minmax(0, 1fr) 96px 148px 40px; gap: 20px; align-items: center;
+      padding: 14px 0; border-bottom: 1px solid var(--mtj-line);
     }
-    .source:last-child { border-bottom: 0; }
-    .source.off { border-left-color: var(--mtj-line); }
-    .source.off h3 { color: var(--mtj-ink-3); }
-    h3 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .count { min-width: 64px; text-align: right; font-weight: 650; }
-    .runs { margin-top: 20px; }
+    .source.off h3, .source.off .figure { color: var(--mtj-ink-3); font-weight: 500; }
+    h3 { font-size: 1.1875rem; }
+    .custom { margin-left: 8px; color: var(--mtj-ink-3); font-size: 1rem; font-weight: 400; }
+    .info p { display: flex; flex-wrap: wrap; gap: 0 18px; }
+    .how { text-decoration: underline dotted 1px; text-underline-offset: 4px; }
+    .count { text-align: right; white-space: nowrap; }
+    .figure { margin-right: 6px; font: 800 1.75rem/1 var(--mtj-font-tight); }
+    .runs { margin-top: 64px; }
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    th { text-align: left; font-weight: 600; color: var(--mtj-ink-2); padding: 8px; border-bottom: 1px solid var(--mtj-line); }
-    td { padding: 9px 8px; border-bottom: 1px solid var(--mtj-line); vertical-align: top; }
     .r { text-align: right; }
-    .status { font-weight: 600; }
-    .status.success { color: var(--mtj-cedar); }
+    .status { font-weight: 650; }
+    .status.success { color: var(--mtj-positive); }
     .status.failed { color: var(--mtj-danger); }
-    .status.running, .status.partial { color: var(--mtj-saffron-ink); }
-    .err { font-size: 0.8125rem; color: var(--mtj-ink-2); max-width: 46ch; margin-top: 2px; }
+    .status.running, .status.partial { color: var(--mtj-warning); }
+    .err { color: var(--mtj-ink-2); max-width: 52ch; }
     @media (max-width: 720px) {
-      .source { grid-template-columns: auto minmax(0, 1fr) auto; }
-      .count { display: none; }
-      .source > button[mat-stroked-button], .source > span:empty { grid-column: 2; justify-self: start; }
+      .source { grid-template-columns: auto minmax(0, 1fr) 40px; gap: 8px 16px; }
+      .count, .source > span:empty { display: none; }
+      .source > button[mat-stroked-button] { grid-column: 2; grid-row: 2; justify-self: start; }
     }
   `,
 })
@@ -166,7 +165,6 @@ export class SourcesPage {
   protected readonly loading = signal(true);
   protected readonly collectingId = signal<number | null>(null);
   protected readonly connector = CONNECTOR_INFO;
-  protected readonly color = sourceColor;
 
   /** Search links aren't collected, so they don't count towards "collecting from X of Y". */
   protected readonly collectableCount = computed(() => this.sources().filter((s) => s.connector_type !== 'EXTERNAL').length);

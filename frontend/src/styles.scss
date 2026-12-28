@@ -1,49 +1,51 @@
 @use '@angular/material' as mat;
 
 // ---------------------------------------------------------------------------
-// Design tokens: Majorelle blue (primary), saffron (match/score), cedar (positive),
-// navy ink (text), cool mist (canvas). One typeface: Schibsted Grotesk.
+// Design rule: colour means place. The interface is ink on white; the only hues are the
+// city colours (shared/city.ts) and the states below (positive, warning, danger).
+// Type: Sofia Sans for reading, Sofia Sans Extra Condensed for headings, numbers and city plates.
+// Corners: 3px on things you press, square on structure. No shadows except what floats.
 // ---------------------------------------------------------------------------
-// Dark palette, applied in two cases (see below): OS prefers dark and the user didn't force light,
+
+// Applied in two cases (see below): the OS prefers dark and the user didn't force light,
 // or the user forced dark. A mixin keeps the two copies identical.
 @mixin dark-tokens {
-  --mtj-majorelle: #8e9bff;
-  --mtj-majorelle-soft: #262c5c;
-  --mtj-saffron: #f2b65c;
-  --mtj-saffron-ink: #f2c47e;
-  --mtj-cedar: #5cc39a;
-  --mtj-cedar-soft: #17392d;
-  --mtj-danger: #f2a49e;
-  --mtj-ink: #e8eaf6;
-  --mtj-ink-2: #b6bbd4;
-  --mtj-ink-3: #8a90ad;
-  --mtj-line: #2c3254;
-  --mtj-canvas: #11152b;
-  --mtj-surface: #181d38;
+  --mtj-ground: #1d1f20;
+  --mtj-field: #292c2e;
+  --mtj-ink: #f1f2f1;
+  --mtj-ink-2: #c3c8ca;
+  --mtj-ink-3: #a0a6a8;
+  --mtj-line: #3c4144;
+  --mtj-edge: #868d90;
+  --mtj-focus: #8ab6ff;
+  --mtj-positive: #67c79d;
+  --mtj-warning: #e9b657;
+  --mtj-danger: #ff9b93;
   color-scheme: dark; // also flips Material components (theme-type: color-scheme)
 }
 
 :root {
-  // Brand blue that stays the same in both themes (used behind white text, e.g. the login panel).
-  --mtj-brand: #3346d3;
-  --mtj-majorelle: #3346d3;
-  --mtj-majorelle-soft: #e7eafb;
-  --mtj-saffron: #e9a23b;
-  --mtj-saffron-ink: #8a5a10;
-  --mtj-cedar: #1e7a5a;
-  --mtj-cedar-soft: #e1f2ea;
+  --mtj-ground: #ffffff;
+  --mtj-field: #eceeed;
+  --mtj-ink: #141617;
+  --mtj-ink-2: #3f4447;
+  --mtj-ink-3: #5f6568;
+  --mtj-line: #d3d7d6;
+  --mtj-edge: #7f8689; // borders of controls: 3:1 against the ground
+  --mtj-focus: #0b57d0;
+  --mtj-positive: #0f6b4b;
+  --mtj-warning: #8a5a00;
   --mtj-danger: #b3261e;
-  --mtj-ink: #1a1f3d;
-  --mtj-ink-2: #4b5375;
-  --mtj-ink-3: #7a819e;
-  --mtj-line: #dfe3ee;
-  --mtj-canvas: #f3f5fa;
-  --mtj-surface: #ffffff;
-  --mtj-radius-s: 6px;
-  --mtj-radius-m: 10px;
-  --mtj-font: 'Schibsted Grotesk', system-ui, sans-serif;
+  --mtj-radius: 3px;
+  --mtj-font: 'Sofia Sans', system-ui, sans-serif;
+  --mtj-font-tight: 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif;
+  --mtj-gutter: 32px;
 
   color-scheme: light;
+
+  @media (max-width: 720px) {
+    --mtj-gutter: 16px;
+  }
 }
 
 // "System" mode: follow the OS unless the user forced light.
@@ -63,104 +65,177 @@ html {
     (
       color: (
         primary: mat.$blue-palette,
-        tertiary: mat.$orange-palette,
         theme-type: color-scheme,
       ),
       typography: (
-        plain-family: 'Schibsted Grotesk',
-        brand-family: 'Schibsted Grotesk',
+        plain-family: 'Sofia Sans',
+        brand-family: 'Sofia Sans',
       ),
       density: 0,
     )
   );
 
-  // Pin Material's system colours to our palette so components match the custom UI.
+  // Pin Material's system colours to our tokens so its components match the custom UI.
   @include mat.theme-overrides(
     (
-      primary: var(--mtj-majorelle),
-      on-primary: var(--mtj-surface),
-      primary-container: var(--mtj-majorelle-soft),
+      primary: var(--mtj-ink),
+      on-primary: var(--mtj-ground),
+      primary-container: var(--mtj-field),
       on-primary-container: var(--mtj-ink),
-      surface: var(--mtj-surface),
+      secondary-container: var(--mtj-field),
+      on-secondary-container: var(--mtj-ink),
+      surface: var(--mtj-ground),
+      surface-variant: var(--mtj-field),
       on-surface: var(--mtj-ink),
       on-surface-variant: var(--mtj-ink-2),
-      outline: var(--mtj-ink-3),
+      outline: var(--mtj-edge),
       outline-variant: var(--mtj-line),
-      surface-container: var(--mtj-surface),
-      surface-container-low: var(--mtj-canvas),
-      surface-container-high: var(--mtj-surface),
+      surface-container: var(--mtj-ground),
+      surface-container-low: var(--mtj-field),
+      surface-container-high: var(--mtj-ground),
+      surface-container-highest: var(--mtj-line),
+      inverse-surface: var(--mtj-ink),
+      inverse-on-surface: var(--mtj-ground),
+      inverse-primary: var(--mtj-ground),
       error: var(--mtj-danger),
     )
   );
-}
 
-html,
-body {
-  height: 100%;
+  @include mat.button-overrides(
+    (
+      filled-container-shape: var(--mtj-radius),
+      outlined-container-shape: var(--mtj-radius),
+      text-container-shape: var(--mtj-radius),
+      filled-label-text-size: 1rem,
+      outlined-label-text-size: 1rem,
+      text-label-text-size: 1rem,
+      filled-label-text-weight: 650,
+      outlined-label-text-weight: 650,
+      text-label-text-weight: 650,
+      filled-label-text-tracking: 0,
+      outlined-label-text-tracking: 0,
+      text-label-text-tracking: 0,
+      outlined-outline-color: var(--mtj-edge),
+    )
+  );
+  @include mat.button-toggle-overrides(
+    (
+      shape: var(--mtj-radius),
+      label-text-size: 1rem,
+      label-text-weight: 600,
+      label-text-tracking: 0,
+      selected-state-background-color: var(--mtj-ink),
+      selected-state-text-color: var(--mtj-ground),
+      divider-color: var(--mtj-edge),
+    )
+  );
+  @include mat.form-field-overrides(
+    (
+      outlined-container-shape: var(--mtj-radius),
+      container-text-size: 1.0625rem,
+      container-text-tracking: 0,
+      outlined-label-text-size: 1.0625rem,
+      outlined-label-text-tracking: 0,
+      subscript-text-size: 0.9375rem,
+      subscript-text-tracking: 0,
+    )
+  );
+  @include mat.select-overrides((trigger-text-size: 1.0625rem, trigger-text-tracking: 0));
+  @include mat.dialog-overrides(
+    (
+      container-shape: 4px,
+      subhead-font: var(--mtj-font-tight),
+      subhead-size: 1.875rem,
+      subhead-weight: 750,
+      subhead-line-height: 1.05,
+      subhead-tracking: 0,
+      supporting-text-size: 1.0625rem,
+      supporting-text-tracking: 0,
+    )
+  );
+  @include mat.menu-overrides((container-shape: var(--mtj-radius), item-label-text-size: 1rem, item-label-text-tracking: 0));
+  @include mat.snack-bar-overrides((container-shape: var(--mtj-radius), supporting-text-size: 1rem));
+  @include mat.tooltip-overrides((container-shape: var(--mtj-radius), supporting-text-size: 0.9375rem, supporting-text-tracking: 0));
+  @include mat.progress-bar-overrides((track-color: transparent, active-indicator-height: 3px, track-height: 3px));
+  @include mat.paginator-overrides(
+    (container-text-size: 1rem, container-text-tracking: 0, select-trigger-text-size: 1rem, form-field-container-height: 40px)
+  );
+  @include mat.slide-toggle-overrides((label-text-size: 1.0625rem, label-text-tracking: 0));
+  @include mat.checkbox-overrides((label-text-size: 1.0625rem, label-text-tracking: 0));
+  @include mat.radio-overrides((label-text-size: 1.0625rem, label-text-tracking: 0));
+  @include mat.slider-overrides((inactive-track-color: var(--mtj-line)));
 }
 
 body {
   margin: 0;
-  background: var(--mtj-canvas);
+  background: var(--mtj-ground);
   color: var(--mtj-ink);
   font-family: var(--mtj-font);
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: 1.0625rem;
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
 }
 
-// Type scale (≈1.25 ratio). Headings are set tight and heavy; body stays light.
+// Headings are condensed and heavy, set solid: they read as lettering, body text stays plain.
 h1,
 h2,
-h3 {
-  margin: 0;
-  color: var(--mtj-ink);
-  letter-spacing: -0.01em;
-}
-h1 {
-  font-size: 1.75rem;
-  font-weight: 750;
-  line-height: 1.2;
-}
-h2 {
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.3;
-}
-h3 {
-  font-size: 1rem;
-  font-weight: 650;
-}
+h3,
 p {
   margin: 0;
 }
+h1,
+h2 {
+  font-family: var(--mtj-font-tight);
+  color: var(--mtj-ink);
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2.75rem, 1.9rem + 3.2vw, 4.25rem);
+  font-weight: 800;
+  line-height: 0.95;
+}
+h2 {
+  font-size: 1.875rem;
+  font-weight: 750;
+  line-height: 1.05;
+}
+h3 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
 
 a {
-  color: var(--mtj-majorelle);
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
 }
 
 .num {
   font-variant-numeric: tabular-nums;
 }
-
 .muted {
   color: var(--mtj-ink-2);
 }
-
 .subtle {
   color: var(--mtj-ink-3);
-  font-size: 0.875rem;
+  font-size: 1rem;
 }
 
-// Page frame used by every feature page.
+// Page frame used by every feature page and by the header, so everything shares one left edge.
 .page {
-  max-width: 1180px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 28px 32px 64px;
-  box-sizing: border-box;
+  padding: 40px var(--mtj-gutter) 96px;
+  box-sizing: content-box;
 
   @media (max-width: 720px) {
-    padding: 20px 16px 48px;
+    padding-top: 28px;
   }
 }
 
@@ -168,76 +243,76 @@ a {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 16px;
+  gap: 20px 32px;
   flex-wrap: wrap;
-  margin-bottom: 24px;
+  margin-bottom: 36px;
 
   p {
-    margin-top: 4px;
+    margin-top: 12px;
     color: var(--mtj-ink-2);
-    max-width: 62ch;
+    max-width: 64ch;
   }
 }
 
-// A plain bordered panel. Panels are flat (no shadows) and sized by content, not a grid of identical cards.
-.panel {
-  background: var(--mtj-surface);
-  border: 1px solid var(--mtj-line);
-  border-radius: var(--mtj-radius-m);
-  padding: 20px;
-}
-
-.panel-head {
+// Title of a list or table. The rule underneath is the list's top edge.
+.section-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--mtj-ink);
 }
 
-// Compact facts like "CDI", "Hybrid" next to a job title.
-.tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 1px 8px;
-  border-radius: 999px;
-  background: var(--mtj-canvas);
-  border: 1px solid var(--mtj-line);
-  color: var(--mtj-ink-2);
-  font-size: 0.8125rem;
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--mtj-ink-3);
+    padding: 10px 20px 10px 0;
+  }
+  td {
+    padding: 12px 20px 12px 0;
+    border-top: 1px solid var(--mtj-line);
+    vertical-align: top;
+  }
+  th:last-child,
+  td:last-child {
+    padding-right: 0;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
   white-space: nowrap;
 }
 
-.tag-positive {
-  background: var(--mtj-cedar-soft);
-  border-color: transparent;
-  color: var(--mtj-cedar);
-}
-
-.skill {
-  display: inline-block;
-  padding: 1px 7px;
-  border-radius: var(--mtj-radius-s);
-  background: var(--mtj-majorelle-soft);
-  color: var(--mtj-ink);
-  font-size: 0.8125rem;
-}
-
-.skill-missing {
-  background: transparent;
-  border: 1px dashed var(--mtj-ink-3);
-  color: var(--mtj-ink-2);
-}
-
-.stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
 :focus-visible {
-  outline: 2px solid var(--mtj-majorelle);
+  outline: 3px solid var(--mtj-focus);
   outline-offset: 2px;
+}
+
+.mat-mdc-slide-toggle .mdc-label {
+  padding-left: 12px;
+}
+
+// Buttons give under the finger; menus and dialogs are outlined, not just shadowed.
+.mat-mdc-button-base:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.mat-mdc-menu-panel.mat-mdc-menu-panel,
+.mat-mdc-select-panel.mat-mdc-select-panel,
+.mat-mdc-dialog-surface.mat-mdc-dialog-surface {
+  box-sizing: border-box;
+  border: 1px solid var(--mtj-edge);
 }
 
 @media (prefers-reduced-motion: reduce) {

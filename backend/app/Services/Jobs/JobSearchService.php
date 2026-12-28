@@ -3,6 +3,7 @@
 namespace App\Services\Jobs;
 
 use App\Models\Job;
+use App\Models\JobMatch;
 use App\Models\Skill;
 use App\Models\Source;
 use App\Models\User;
@@ -19,7 +20,7 @@ use Illuminate\Support\Facades\DB;
 class JobSearchService
 {
     /** Hidden from every list: the vacancy is known to be gone. Old-but-unconfirmed jobs stay ("unverified"). */
-    private const HIDDEN_STATUSES = ['expired', 'closed'];
+    public const HIDDEN_STATUSES = ['expired', 'closed'];
 
     /**
      * @param  array{keyword?: string, city?: string, experience?: string, contract?: string, work_mode?: string,
@@ -42,7 +43,11 @@ class JobSearchService
         $direction = ($criteria['direction'] ?? 'desc') === 'asc' ? 'asc' : 'desc';
         match ($criteria['sort'] ?? 'published_at') {
             'title' => $query->orderBy('title', $direction),
-            // 'match_score' falls back to newest first until job_matches exists (roadmap step 9).
+            // coalesce: jobs without a score come last, on SQLite and PostgreSQL alike.
+            'match_score' => $query->orderBy(
+                JobMatch::query()->selectRaw('coalesce(max(score), -1)')->whereColumn('job_id', 'jobs.id')->where('user_id', $user?->getKey()),
+                $direction,
+            ),
             default => $query->orderBy('published_at', $direction),
         };
         $query->orderBy('id', $direction); // stable order across pages when dates tie
@@ -62,15 +67,30 @@ class JobSearchService
     }
 
     /**
-     * "Recommended for you" on the dashboard.
+     * "Best matches" on the dashboard: the newest jobs until a CV has been analysed.
      *
      * @return Collection<int, Job>
      */
     public function featured(int $limit, ?User $user): Collection
     {
-        // TODO(you): choose what "recommended" means until CV matching exists (roadmap step 9).
-        // Current behaviour: the newest jobs, i.e. the same as latest().
-        return $this->latest($limit, $user);
+        $best = $user ? $this->bestMatches($limit, $user) : new Collection;
+
+        return $best->isNotEmpty() ? $best : $this->latest($limit, $user);
+    }
+
+    /**
+     * Listed jobs with a score for this user's CV, best first.
+     *
+     * @return Collection<int, Job>
+     */
+    public function bestMatches(int $limit, User $user, int $minScore = 0): Collection
+    {
+        return $this->listed($user)
+            ->join('job_matches', fn ($join) => $join->on('job_matches.job_id', '=', 'jobs.id')->where('job_matches.user_id', $user->getKey()))
+            ->where('job_matches.score', '>=', $minScore)
+            ->orderByDesc('job_matches.score')->orderByDesc('jobs.published_at')->orderByDesc('jobs.id')
+            ->limit($limit)
+            ->get();
     }
 
     /** Skill names with how many listed jobs ask for each, most requested first. */
@@ -124,15 +144,12 @@ class JobSearchService
         ];
     }
 
-    /** Base query for anything shown in a list: visible jobs, relations eager-loaded, is_saved for the user. */
+    /** Base query for anything shown in a list: visible jobs, relations eager-loaded, is_saved and match_score for the user. */
     private function listed(?User $user): Builder
     {
         return Job::query()
             ->whereNotIn('status', self::HIDDEN_STATUSES)
-            ->with(['company', 'skills', 'sources'])
-            ->when($user, fn (Builder $q) => $q->withExists([
-                'savedBy as is_saved' => fn ($s) => $s->whereKey($user->getKey()),
-            ]));
+            ->withUserData($user);
     }
 
     /**

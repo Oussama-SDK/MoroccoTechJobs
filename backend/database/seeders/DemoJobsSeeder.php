@@ -12,8 +12,7 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * Loads the fictional demo jobs from data/demo_jobs.json: the same 72 jobs, with the same IDs,
- * as the Angular mock API, so pages still on the mock (applications, CV matching) point at the
- * same vacancies. Dates are stored as "hours ago" and are relative to when you run the seeder.
+ * as the Angular mock API. Dates are stored as "hours ago" and are relative to when you run the seeder.
  *
  * Regenerate the JSON after changing frontend/src/app/core/mock/mock-db.ts (see BUILD_LOG).
  */

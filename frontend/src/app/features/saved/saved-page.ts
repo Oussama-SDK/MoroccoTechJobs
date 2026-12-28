@@ -21,13 +21,13 @@ import { TPipe } from '../../shared/pipes/t.pipe';
           <p>{{ 'saved.intro' | t }}</p>
         </div>
       </header>
-      <section class="panel list">
+      <section class="list">
         @if (loading()) { <mat-progress-bar mode="indeterminate" /> }
         @for (job of jobs(); track job.id) {
           <app-job-row [job]="job" (toggleSave)="unsave($event)" />
         } @empty {
           @if (!loading()) {
-            <app-empty-state icon="bookmarks" [title]="'saved.emptyTitle' | t" [message]="'saved.emptyMsg' | t">
+            <app-empty-state [title]="'saved.emptyTitle' | t" [message]="'saved.emptyMsg' | t">
               <a mat-flat-button routerLink="/jobs">{{ 'nav.jobs' | t }}</a>
             </app-empty-state>
           }
@@ -35,7 +35,7 @@ import { TPipe } from '../../shared/pipes/t.pipe';
       </section>
     </div>
   `,
-  styles: `.list { padding: 0; overflow: hidden; }`,
+  styles: `.list { border-top: 2px solid var(--mtj-ink); }`,
 })
 export class SavedPage {
   private readonly api = inject(JobsService);

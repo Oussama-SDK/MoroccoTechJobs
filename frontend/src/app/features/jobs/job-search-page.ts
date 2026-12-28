@@ -2,9 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
-import { MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatIcon } from '@angular/material/icon';
-import { MatInput } from '@angular/material/input';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { MatProgressBar } from '@angular/material/progress-bar';
 import { MatOption, MatSelect } from '@angular/material/select';
@@ -30,117 +28,119 @@ type FilterKey = (typeof FILTER_KEYS)[number];
 @Component({
   selector: 'app-job-search-page',
   imports: [
-    FormsModule, MatFormField, MatLabel, MatInput, MatSelect, MatOption, MatButton, MatIcon,
+    FormsModule, MatSelect, MatOption, MatButton, MatIcon,
     MatPaginator, MatProgressBar, JobRow, EmptyState, TPipe,
   ],
   providers: [PAGINATOR_I18N],
   template: `
     <div class="page">
-      <header class="page-head">
-        <div>
-          <h1>{{ 'nav.jobs' | t }}</h1>
-          <p>
-            @if (total() !== null) { {{ countText() }} } @else { {{ 'search.loading' | t }} }
-          </p>
-        </div>
-      </header>
+      <h1 class="sr-only">{{ 'nav.jobs' | t }}</h1>
 
-      <form class="filters panel" [class.open]="filtersOpen()" (ngSubmit)="apply({ keyword: draftKeyword })" role="search">
-        <mat-form-field class="kw">
-          <mat-label>{{ 'search.keyword' | t }}</mat-label>
-          <mat-icon matPrefix aria-hidden="true">search</mat-icon>
-          <input matInput name="keyword" [(ngModel)]="draftKeyword" [placeholder]="'search.keywordPh' | t" />
-        </mat-form-field>
+      <form (ngSubmit)="apply({ keyword: draftKeyword.trim() })" role="search">
+        <!-- The keyword field is the page's headline: what you typed is what you're reading about. -->
+        <div class="keyword">
+          <input
+            name="keyword"
+            type="search"
+            autocomplete="off"
+            enterkeyhint="search"
+            [(ngModel)]="draftKeyword"
+            [placeholder]="'search.keywordPh' | t"
+            [attr.aria-label]="'search.keyword' | t"
+          />
+          <button mat-flat-button type="submit">{{ 'nav.jobs' | t }}</button>
+        </div>
+
         <button
           mat-stroked-button
           type="button"
           class="filters-toggle"
+          aria-controls="filters"
           (click)="filtersOpen.set(!filtersOpen())"
           [attr.aria-expanded]="filtersOpen()"
         >
-          <mat-icon>tune</mat-icon>
           {{ (filtersOpen() ? 'search.hideFilters' : 'search.filters') | t }}{{ activeFilterCount() ? ' (' + activeFilterCount() + ')' : '' }}
         </button>
 
-        <mat-form-field>
-          <mat-label>{{ 'search.city' | t }}</mat-label>
-          <mat-select [value]="value('city')" (selectionChange)="apply({ city: $event.value })">
-            <mat-option [value]="''">{{ 'search.anyCity' | t }}</mat-option>
-            @for (o of options()?.cities; track o.value) { <mat-option [value]="o.value">{{ o.label }} ({{ o.count }})</mat-option> }
-          </mat-select>
-        </mat-form-field>
-
-        <mat-form-field>
-          <mat-label>{{ 'common.experience' | t }}</mat-label>
-          <mat-select [value]="value('experience')" (selectionChange)="apply({ experience: $event.value })">
-            <mat-option [value]="''">{{ 'search.anyLevel' | t }}</mat-option>
-            @for (o of experienceOptions(); track o.value) { <mat-option [value]="o.value">{{ o.label }}</mat-option> }
-          </mat-select>
-        </mat-form-field>
-
-        <mat-form-field>
-          <mat-label>{{ 'search.contract' | t }}</mat-label>
-          <mat-select [value]="value('contract')" (selectionChange)="apply({ contract: $event.value })">
-            <mat-option [value]="''">{{ 'search.anyContract' | t }}</mat-option>
-            @for (o of contractOptions(); track o.value) { <mat-option [value]="o.value">{{ o.label }}</mat-option> }
-          </mat-select>
-        </mat-form-field>
-
-        <mat-form-field>
-          <mat-label>{{ 'search.workMode' | t }}</mat-label>
-          <mat-select [value]="value('work_mode')" (selectionChange)="apply({ work_mode: $event.value })">
-            <mat-option [value]="''">{{ 'search.any' | t }}</mat-option>
-            @for (o of workModeOptions(); track o.value) { <mat-option [value]="o.value">{{ o.label }}</mat-option> }
-          </mat-select>
-        </mat-form-field>
-
-        <mat-form-field>
-          <mat-label>{{ 'search.source' | t }}</mat-label>
-          <mat-select [value]="value('source')" (selectionChange)="apply({ source: $event.value })">
-            <mat-option [value]="''">{{ 'search.allSources' | t }}</mat-option>
-            @for (o of options()?.sources; track o.value) { <mat-option [value]="o.value">{{ o.label }}</mat-option> }
-          </mat-select>
-        </mat-form-field>
-
-        <mat-form-field>
-          <mat-label>{{ 'search.skill' | t }}</mat-label>
-          <mat-select [value]="value('skill')" (selectionChange)="apply({ skill: $event.value })">
-            <mat-option [value]="''">{{ 'search.anySkill' | t }}</mat-option>
-            @for (o of options()?.skills; track o.value) { <mat-option [value]="o.value">{{ o.label }} ({{ o.count }})</mat-option> }
-          </mat-select>
-        </mat-form-field>
+        <div class="filters" id="filters" [class.open]="filtersOpen()">
+          <div class="cell" [class.set]="value('city')">
+            <span id="f-city">{{ 'search.city' | t }}</span>
+            <mat-select aria-labelledby="f-city" panelWidth="auto" [value]="value('city')" (selectionChange)="apply({ city: $event.value })">
+              <mat-option [value]="''">{{ 'search.anyCity' | t }}</mat-option>
+              @for (o of options()?.cities; track o.value) { <mat-option [value]="o.value">{{ o.label }} ({{ o.count }})</mat-option> }
+            </mat-select>
+          </div>
+          <div class="cell" [class.set]="value('experience')">
+            <span id="f-experience">{{ 'common.experience' | t }}</span>
+            <mat-select aria-labelledby="f-experience" panelWidth="auto" [value]="value('experience')" (selectionChange)="apply({ experience: $event.value })">
+              <mat-option [value]="''">{{ 'search.anyLevel' | t }}</mat-option>
+              @for (o of experienceOptions(); track o.value) { <mat-option [value]="o.value">{{ o.label }}</mat-option> }
+            </mat-select>
+          </div>
+          <div class="cell" [class.set]="value('contract')">
+            <span id="f-contract">{{ 'search.contract' | t }}</span>
+            <mat-select aria-labelledby="f-contract" panelWidth="auto" [value]="value('contract')" (selectionChange)="apply({ contract: $event.value })">
+              <mat-option [value]="''">{{ 'search.anyContract' | t }}</mat-option>
+              @for (o of contractOptions(); track o.value) { <mat-option [value]="o.value">{{ o.label }}</mat-option> }
+            </mat-select>
+          </div>
+          <div class="cell" [class.set]="value('work_mode')">
+            <span id="f-work_mode">{{ 'search.workMode' | t }}</span>
+            <mat-select aria-labelledby="f-work_mode" panelWidth="auto" [value]="value('work_mode')" (selectionChange)="apply({ work_mode: $event.value })">
+              <mat-option [value]="''">{{ 'search.any' | t }}</mat-option>
+              @for (o of workModeOptions(); track o.value) { <mat-option [value]="o.value">{{ o.label }}</mat-option> }
+            </mat-select>
+          </div>
+          <div class="cell" [class.set]="value('source')">
+            <span id="f-source">{{ 'search.source' | t }}</span>
+            <mat-select aria-labelledby="f-source" panelWidth="auto" [value]="value('source')" (selectionChange)="apply({ source: $event.value })">
+              <mat-option [value]="''">{{ 'search.allSources' | t }}</mat-option>
+              @for (o of options()?.sources; track o.value) { <mat-option [value]="o.value">{{ o.label }}</mat-option> }
+            </mat-select>
+          </div>
+          <div class="cell" [class.set]="value('skill')">
+            <span id="f-skill">{{ 'search.skill' | t }}</span>
+            <mat-select aria-labelledby="f-skill" panelWidth="auto" [value]="value('skill')" (selectionChange)="apply({ skill: $event.value })">
+              <mat-option [value]="''">{{ 'search.anySkill' | t }}</mat-option>
+              @for (o of options()?.skills; track o.value) { <mat-option [value]="o.value">{{ o.label }} ({{ o.count }})</mat-option> }
+            </mat-select>
+          </div>
+        </div>
       </form>
 
       <div class="toolbar">
+        <p class="count" aria-live="polite">
+          @if (total() !== null) { {{ countText() }} } @else { {{ 'search.loading' | t }} }
+        </p>
         <div class="active">
           @for (f of activeFilters(); track f.key) {
-            <button type="button" class="chip" (click)="removeFilter(f.key)" [attr.aria-label]="'search.removeFilter' | t: { label: f.label }">
-              {{ f.label }} <mat-icon aria-hidden="true">close</mat-icon>
+            <button type="button" class="applied" (click)="removeFilter(f.key)" [attr.aria-label]="'search.removeFilter' | t: { label: f.label }">
+              {{ f.label }}<mat-icon aria-hidden="true">close</mat-icon>
             </button>
           }
           @if (activeFilters().length > 1) {
             <button mat-button type="button" (click)="clear()">{{ 'search.clearAll' | t }}</button>
           }
         </div>
-        <mat-form-field class="sort">
-          <mat-label>{{ 'search.sortBy' | t }}</mat-label>
-          <mat-select [value]="sortKey()" (selectionChange)="setSort($event.value)">
+        <div class="sort">
+          <span id="sort-label">{{ 'search.sortBy' | t }}</span>
+          <mat-select aria-labelledby="sort-label" panelWidth="auto" [value]="sortKey()" (selectionChange)="setSort($event.value)">
             <mat-option value="published_at:desc">{{ 'search.sort.newest' | t }}</mat-option>
             <mat-option value="match_score:desc">{{ 'search.sort.match' | t }}</mat-option>
             <mat-option value="published_at:asc">{{ 'search.sort.oldest' | t }}</mat-option>
             <mat-option value="title:asc">{{ 'search.sort.title' | t }}</mat-option>
           </mat-select>
-        </mat-form-field>
+        </div>
       </div>
 
-      <section class="results panel" aria-live="polite" [attr.aria-busy]="loading()">
-        @if (loading()) { <mat-progress-bar mode="indeterminate" class="bar" /> }
+      <section class="results" [class.busy]="loading()" [attr.aria-busy]="loading()">
+        @if (loading()) { <mat-progress-bar mode="indeterminate" class="progress" /> }
         @for (job of jobs(); track job.id) {
           <app-job-row [job]="job" (toggleSave)="toggleSave($event)" />
         } @empty {
           @if (!loading()) {
             <app-empty-state [title]="'search.emptyTitle' | t" [message]="'search.emptyMsg' | t">
-              <button mat-stroked-button type="button" (click)="clear()">{{ 'search.clearFilters' | t }}</button>
+              <button mat-flat-button type="button" (click)="clear()">{{ 'search.clearFilters' | t }}</button>
             </app-empty-state>
           }
         }
@@ -158,28 +158,70 @@ type FilterKey = (typeof FILTER_KEYS)[number];
     </div>
   `,
   styles: `
-    .filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 16px; }
-    .kw { grid-column: span 2; }
-    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 16px 0 12px; flex-wrap: wrap; }
-    .active { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .chip {
-      display: inline-flex; align-items: center; gap: 4px;
-      border: 1px solid var(--mtj-majorelle); background: var(--mtj-majorelle-soft); color: var(--mtj-ink);
-      border-radius: 999px; padding: 3px 6px 3px 12px; font: inherit; font-size: 0.875rem; cursor: pointer;
+    .keyword { display: flex; align-items: center; gap: 20px; }
+    .keyword input {
+      flex: 1; min-width: 0; padding: 0; border: 0; outline: 0; background: none; appearance: none;
+      color: var(--mtj-ink); caret-color: var(--mtj-focus);
+      font: 800 clamp(2.5rem, 1.7rem + 3.2vw, 4.25rem)/1.15 var(--mtj-font-tight);
     }
-    .chip mat-icon { font-size: 16px; width: 16px; height: 16px; }
-    .sort { width: 200px; }
-    .results { padding: 0; overflow: hidden; position: relative; min-height: 120px; }
-    .bar { position: absolute; top: 0; left: 0; right: 0; }
-    @media (max-width: 900px) { .filters { grid-template-columns: 1fr 1fr; } }
+    .keyword input::placeholder { color: var(--mtj-ink-3); font-weight: 600; opacity: 1; }
+    .keyword button { height: 48px; }
+
+    /* One bar of six fields sharing their borders. The heavy top edge is the keyword's underline. */
+    .filters { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 12px; border: 1px solid var(--mtj-edge); border-top: 3px solid var(--mtj-ink); }
+    .keyword:focus-within ~ .filters { border-top-color: var(--mtj-focus); }
+    .cell { position: relative; border-left: 1px solid var(--mtj-line); }
+    .cell:first-child { border-left: 0; }
+    .cell > span { position: absolute; top: 9px; left: 14px; color: var(--mtj-ink-3); font-size: 0.9375rem; line-height: 1.2; pointer-events: none; }
+    .cell mat-select { box-sizing: border-box; height: 64px; padding: 29px 12px 0 14px; font-weight: 600; }
+    .cell mat-select:hover { background: var(--mtj-field); }
+    .cell.set { background: var(--mtj-ink); }
+    .cell.set mat-select { --mat-select-enabled-trigger-text-color: var(--mtj-ground); --mat-select-enabled-arrow-color: var(--mtj-ground); --mat-select-focused-arrow-color: var(--mtj-ground); }
+    .cell.set mat-select:hover { background: var(--mtj-ink-2); }
+    .cell.set > span { color: var(--mtj-ground); z-index: 1; }
+    mat-select:focus-visible { outline: 3px solid var(--mtj-focus); outline-offset: -3px; }
+
+    .toolbar { display: flex; align-items: center; gap: 12px 24px; flex-wrap: wrap; min-height: 48px; padding: 24px 0 10px; border-bottom: 2px solid var(--mtj-ink); }
+    .count { font: 750 1.875rem/1.05 var(--mtj-font-tight); }
+    .active { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; flex: 1; }
+    .applied {
+      display: inline-flex; align-items: center; gap: 6px; min-height: 32px;
+      border: 1px solid var(--mtj-edge); border-radius: var(--mtj-radius); background: none; color: var(--mtj-ink);
+      padding: 0 6px 0 10px; font: inherit; font-size: 1rem; cursor: pointer;
+    }
+    .applied:hover { border-color: var(--mtj-ink); background: var(--mtj-field); }
+    .applied:active { background: var(--mtj-line); }
+    .applied mat-icon { font-size: 18px; width: 18px; height: 18px; }
+    .sort { display: flex; align-items: baseline; gap: 8px; }
+    .sort > span { color: var(--mtj-ink-3); white-space: nowrap; }
+    .sort mat-select { width: 168px; font-weight: 600; }
+
+    .results { position: relative; min-height: 120px; }
+    .progress { position: absolute; top: -3px; }
+    .results app-job-row { transition: opacity 120ms ease-out; }
+    .results.busy app-job-row { opacity: 0.45; }
+    mat-paginator { margin-top: 12px; }
+
     .filters-toggle { display: none; }
-    @media (max-width: 560px) {
-      .filters { grid-template-columns: 1fr; }
-      .kw { grid-column: auto; }
-      .sort { width: 100%; }
-      /* Phones: keyword + toggle only; the other filters open on demand. */
-      .filters-toggle { display: inline-flex; justify-self: start; }
-      .filters:not(.open) mat-form-field:not(.kw) { display: none; }
+    @media (max-width: 1080px) {
+      .filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .cell:nth-child(4) { border-left: 0; }
+      .cell:nth-child(n + 4) { border-top: 1px solid var(--mtj-line); }
+    }
+    @media (max-width: 720px) {
+      .keyword { border-bottom: 3px solid var(--mtj-ink); padding-bottom: 6px; gap: 12px; }
+      .keyword:focus-within { border-color: var(--mtj-focus); }
+      /* Phones: keyword and toggle only; the keyboard's search key submits. */
+      .keyword button { display: none; }
+      .filters-toggle { display: inline-flex; margin-top: 14px; }
+      .filters { display: none; }
+      .filters.open { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--mtj-edge); }
+      .cell { border-top: 1px solid var(--mtj-line); }
+      .cell:nth-child(odd) { border-left: 0; }
+      .cell:nth-child(even) { border-left: 1px solid var(--mtj-line); }
+      .cell:nth-child(-n + 2) { border-top: 0; }
+      .active { flex: 1 0 100%; order: 3; }
+      .active:empty { display: none; }
     }
   `,
 })

@@ -55,7 +55,7 @@ class JobResource extends JsonResource
                 'last_seen_at' => $source->pivot->last_seen_at?->toIso8601ZuluString(),
             ])->values(),
             'is_saved' => (bool) ($this->is_saved ?? false),
-            'match_score' => null, // filled in by CV matching (roadmap step 9)
+            'match_score' => $this->match_score === null ? null : (int) $this->match_score, // null until a CV is analysed
             'description' => $this->when($this->withDescription, fn () => $this->description),
         ];
     }

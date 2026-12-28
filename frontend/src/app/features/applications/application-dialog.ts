@@ -31,7 +31,7 @@ const fromLocalInput = (v: string) => (v ? new Date(v).toISOString() : null);
     <h2 mat-dialog-title>{{ app.job.title }}</h2>
     <mat-dialog-content>
       <p class="muted company">
-        {{ app.job.company?.name }} · <a [routerLink]="['/jobs', app.job.id]" mat-dialog-close>{{ 'appDialog.viewJob' | t }}</a>
+        {{ app.job.company?.name }}, {{ app.job.city }}. <a [routerLink]="['/jobs', app.job.id]" mat-dialog-close>{{ 'appDialog.viewJob' | t }}</a>
       </p>
       <form [formGroup]="form" class="form">
         <mat-form-field>
