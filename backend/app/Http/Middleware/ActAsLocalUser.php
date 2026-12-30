@@ -10,7 +10,7 @@ use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Single-user mode (BUILD_LOG "Sign-in turned off"): with SINGLE_USER=true, every API request
+ * Single-user mode (docs/BUILD_LOG.md "Sign-in turned off"): with SINGLE_USER=true, every API request
  * acts as the one local user, created on first use. Controllers just call $request->user(),
  * so turning sign-in back on means removing this middleware and adding auth:sanctum, nothing else.
  *

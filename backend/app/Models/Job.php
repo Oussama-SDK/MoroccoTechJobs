@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 /**
  * A canonical job vacancy (blueprint §7.4). Not to be confused with a queued job:
- * Laravel's queue uses the `queue_jobs` table (see BUILD_LOG §3.4).
+ * Laravel's queue uses the `queue_jobs` table (see docs/BUILD_LOG.md §3.4).
  */
 class Job extends Model
 {

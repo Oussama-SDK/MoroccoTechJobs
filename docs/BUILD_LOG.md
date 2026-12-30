@@ -34,14 +34,14 @@ for c in php composer node npm ng docker git psql redis-server; do $c --version;
 php -m | grep -iE "pdo|pgsql|sqlite"
 ```
 
-### Decisions taken (with the user)
+### Decisions taken
 
 | Decision | Choice | Why |
 |---|---|---|
 | Database for development | **SQLite now, PostgreSQL later** | Needs no installs. Laravel migrations stay portable, so switching later is a `.env` change. |
 | Queue / cache | Laravel `database` driver (instead of Redis) | Redis isn't installed. Switching later only means changing the `QUEUE_CONNECTION` and `CACHE_STORE` settings. |
 | Angular UI library | **Angular Material** (+ CDK) | Ready-made tables, paginators and form fields. The CDK provides drag-and-drop for the Kanban board. |
-| Scope | **The full blueprint** (all 8 weeks) | User's request. Built in phases. |
+| Scope | **The full blueprint** (all 8 weeks) | I wanted the whole design, built in phases. |
 | Authentication | Laravel Sanctum, cookie-based SPA login | The blueprint recommends it. |
 
 ---
@@ -50,10 +50,12 @@ php -m | grep -iE "pdo|pgsql|sqlite"
 
 ```text
 JobSearch/
-├── MoroccoTechJobs_Technical_Blueprint.md   # the specification
-├── BUILD_LOG.md                             # this file
-├── backend/                                 # Laravel 12 REST API
-└── frontend/                                # Angular 21 SPA
+├── docs/
+│   ├── MoroccoTechJobs_Technical_Blueprint.md   # the specification
+│   ├── BUILD_LOG.md                             # this file
+│   └── SOURCES_RESEARCH.md                      # what each job site allows
+├── backend/                                     # Laravel 12 REST API
+└── frontend/                                    # Angular 21 SPA
 ```
 
 ---
@@ -232,12 +234,15 @@ The last check confirms that the browser → Angular → Laravel proxy works for
 
 ## 5b. Phase 2 — Angular frontend (complete)
 
+> **Since then:** the pages use the real Laravel API (see [2026-12-28](#every-page-on-the-laravel-api-2026-12-28)).
+> The mock API described here is now optional.
+
 Every page from blueprint §11 is built: login/register, dashboard, job search, job details,
 saved jobs, applications Kanban, market analytics, CV matching, sources, notifications and settings.
 
 ### Development mock API
 
-The Laravel endpoints don't exist yet, so `src/app/core/mock/` has a fake backend:
+The Laravel endpoints didn't exist at this stage, so `src/app/core/mock/` has a fake backend:
 
 - `mock-db.ts`: 72 seeded demo jobs, 6 sources, applications, collection runs, CVs, matches.
   It uses a seeded PRNG, so every reload produces the same data. Companies are fictional and
@@ -267,6 +272,9 @@ Key choices:
 - **Sanctum-ready:** `withXsrfConfiguration` (XSRF-TOKEN → X-XSRF-TOKEN) and `withCredentials`.
 
 ### Design
+
+> **Since then:** this first design was replaced. Colour now stands for the city, on a black-and-white interface.
+> The current rules are at the top of [`styles.scss`](../frontend/src/styles.scss).
 
 - **Colours:** Majorelle blue `#3346D3`, saffron `#E9A23B` for match scores, cedar `#1E7A5A` for
   positive states, navy ink `#1A1F3D` for text, mist `#F3F5FA` background. Dark mode follows the OS setting.
@@ -327,28 +335,29 @@ Key choices:
   server (dialog stays open), search-link preview, delete, and built-in sites protected. No console errors.
   Unit tests: 10/10.
 
-### Built-in sources added on request (2026-11-20)
+### More built-in sources (2026-11-20)
 
-The user asked for: ReKrute, Emploi.ma, Bayt.com, Job.ma, Indeed, ANAPEC, Madhoun, Wadifate and MarocAnnonces.
+The sites I wanted to add: ReKrute, Emploi.ma, Bayt.com, Job.ma, Indeed, ANAPEC, Madhoun, Wadifate and MarocAnnonces.
 
 | Site | Outcome |
 |---|---|
 | ReKrute, Emploi.ma, Indeed, ANAPEC | Already built in, so skipped |
 | **Bayt.com** | Added: `https://www.bayt.com/en/morocco/jobs/` (confirmed by web search) |
 | **MarocAnnonces** | Added: `https://www.marocannonces.com` (well-known classifieds site) |
-| Wadifate | Skipped (user's choice). Possible matches were `wadifapublic.ma` and `alwadifa-maroc.com` |
-| Job.ma | Skipped (user's choice). The domain wasn't found by search |
-| Madhoun | Skipped (user's choice). No site was found |
+| Wadifate | Skipped. Possible matches were `wadifapublic.ma` and `alwadifa-maroc.com` |
+| Job.ma | Skipped. The domain wasn't found by search |
+| Madhoun | Skipped. No site was found |
 
 Any of the skipped sites can be added later with **Add a site** once the address is known.
 
-Second request (same day), with addresses given by the user:
+Second batch, the same day:
 
 | Site | Outcome |
 |---|---|
 | **Emploi-public.ma** | Added: `https://www.emploi-public.ma` (official public-sector recruitment portal) |
 | **Alwadifa-maroc.com** | Added: `https://www.alwadifa-maroc.com` (public-sector jobs) |
 | Emploi.ma | Already built in, so skipped |
+
 **Before writing the real Bayt and MarocAnnonces connectors, check their terms and robots.txt** (blueprint §4).
 
 ### Problems found while building, and how they were fixed
@@ -389,6 +398,8 @@ Second request (same day), with addresses given by the user:
 ---
 
 ## 7. Next steps (remaining roadmap)
+
+> **Since then:** much of this plan is done. The current list is in the [README](../README.md#roadmap).
 
 Planned order, following blueprint §16 and §20:
 
@@ -484,8 +495,8 @@ The job search, job detail, dashboard "latest/featured" lists and bookmarks now 
   `SINGLE_USER=true` in `.env`) makes every request act as the first user, created on first use.
   Controllers just use `$request->user()`. To bring sign-in back, remove the middleware and add `auth:sanctum`.
 - **API errors are always JSON.** A 404 body is `{"message":"Resource not found."}`, the same as the mock (`bootstrap/app.php`).
-- **Not yet real:** `match_score` is `null`, and sorting by match falls back to newest first, until CV matching
-  exists (roadmap step 9). `featured` returns the newest jobs for now (`TODO(you)` in the service).
+- **Not real at this stage:** `match_score` was `null`, sorting by match fell back to newest first, and `featured`
+  returned the newest jobs. CV matching came later (see [2026-12-28](#every-page-on-the-laravel-api-2026-12-28)).
 
 **Demo data:** `database/seeders/data/demo_jobs.json` holds the mock's 72 fictional jobs, with the same IDs,
 so mock pages (applications, matches) still point at the same vacancies. Dates are stored as
