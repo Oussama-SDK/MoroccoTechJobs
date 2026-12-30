@@ -7,6 +7,7 @@
 ![Angular 21](https://img.shields.io/badge/Angular-21-DD0031?logo=angular&logoColor=white)
 ![TypeScript 5.9](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
 
 ![Dashboard: jobs by city, newest jobs and applications](docs/screenshots/dashboard.png)
 
@@ -15,7 +16,7 @@
 > or send emails yet. See the [roadmap](#roadmap).
 
 **Contents:** [About](#about) · [Features](#features) · [Getting started](#getting-started) ·
-[Architecture](#architecture) · [API](#api) · [Tests](#tests) · [Roadmap](#roadmap) · [Documentation](#documentation)
+[Architecture](#architecture) · [API](#api) · [Tests](#tests) · [Roadmap](#roadmap) · [Documentation](#documentation) · [Licence](#licence)
 
 ## About
 
@@ -224,3 +225,7 @@ The Laravel tests use an in-memory database, so your local data is safe.
 - [Technical blueprint](docs/MoroccoTechJobs_Technical_Blueprint.md): the full design
 - [Build log](docs/BUILD_LOG.md): decisions, problems and fixes
 - [Job sources research](docs/SOURCES_RESEARCH.md): what each job site allows
+
+## Licence
+
+Released under the [MIT licence](LICENSE).
